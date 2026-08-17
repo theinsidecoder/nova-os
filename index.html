@@ -1,0 +1,3184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>NOVA OS</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/font/lucide.min.css">
+    <style>
+        /* ========== CSS DESIGN SYSTEM ========== */
+        :root {
+            /* Design tokens - default dark */
+            --nova-bg: #0a0a0f;
+            --nova-surface: #12121a;
+            --nova-surface-2: #1a1a24;
+            --nova-panel: rgba(20, 20, 30, 0.7);
+            --nova-text: #e8e8f0;
+            --nova-muted: #8a8a9a;
+            --nova-border: rgba(255, 255, 255, 0.06);
+            --nova-accent: #6d5efc;
+            --nova-accent-2: #8b7cff;
+            --nova-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            --nova-blur: 20px;
+            --nova-radius: 12px;
+            --nova-radius-sm: 6px;
+            --nova-radius-lg: 20px;
+            --nova-spacing-xs: 4px;
+            --nova-spacing-sm: 8px;
+            --nova-spacing-md: 16px;
+            --nova-spacing-lg: 24px;
+            --nova-spacing-xl: 32px;
+            --nova-font: 'Manrope', 'Space Grotesk', sans-serif;
+            --nova-font-display: 'Space Grotesk', sans-serif;
+            --nova-font-mono: 'IBM Plex Mono', monospace;
+            --nova-duration-fast: 120ms;
+            --nova-duration-normal: 240ms;
+            --nova-duration-slow: 420ms;
+            --nova-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+            --nova-dock-size: 64px;
+            --nova-titlebar-height: 40px;
+            --nova-window-shadow: 0 12px 40px rgba(0,0,0,0.5);
+            --nova-window-radius: 12px;
+            --nova-glass-bg: rgba(30,30,45,0.6);
+            --nova-glass-border: rgba(255,255,255,0.08);
+            --nova-taskbar-height: 56px;
+            --nova-transition: all var(--nova-duration-normal) var(--nova-ease);
+            --nova-scrollbar-thumb: #3a3a4a;
+            --nova-scrollbar-track: transparent;
+        }
+
+        /* Light theme */
+        .theme-light {
+            --nova-bg: #f5f5f7;
+            --nova-surface: #ffffff;
+            --nova-surface-2: #f0f0f2;
+            --nova-panel: rgba(255, 255, 255, 0.7);
+            --nova-text: #1a1a2e;
+            --nova-muted: #6e6e7e;
+            --nova-border: rgba(0, 0, 0, 0.08);
+            --nova-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            --nova-glass-bg: rgba(255,255,255,0.5);
+            --nova-glass-border: rgba(0,0,0,0.05);
+            --nova-window-shadow: 0 12px 40px rgba(0,0,0,0.15);
+            --nova-scrollbar-thumb: #c0c0d0;
+        }
+        .theme-midnight {
+            --nova-bg: #050510;
+            --nova-surface: #0a0a1a;
+            --nova-surface-2: #10102a;
+            --nova-panel: rgba(10,10,30,0.7);
+            --nova-text: #e0e0ff;
+            --nova-muted: #7777aa;
+            --nova-border: rgba(255,255,255,0.04);
+            --nova-accent: #4a3aff;
+            --nova-accent-2: #6d5eff;
+            --nova-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            --nova-glass-bg: rgba(15,15,40,0.5);
+            --nova-glass-border: rgba(255,255,255,0.05);
+        }
+        .theme-glass {
+            --nova-bg: #0a0a12;
+            --nova-surface: rgba(30,30,50,0.6);
+            --nova-surface-2: rgba(40,40,60,0.5);
+            --nova-panel: rgba(20,20,40,0.35);
+            --nova-text: #f0f0fa;
+            --nova-muted: #9a9aba;
+            --nova-border: rgba(255,255,255,0.1);
+            --nova-accent: #8b7cff;
+            --nova-accent-2: #a99aff;
+            --nova-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            --nova-glass-bg: rgba(20,20,40,0.3);
+            --nova-glass-border: rgba(255,255,255,0.15);
+            --nova-blur: 30px;
+        }
+        .theme-solar {
+            --nova-bg: #1a1208;
+            --nova-surface: #241a0e;
+            --nova-surface-2: #2e2212;
+            --nova-panel: rgba(30,22,12,0.7);
+            --nova-text: #f5e6d0;
+            --nova-muted: #b09a7a;
+            --nova-border: rgba(255,220,160,0.1);
+            --nova-accent: #e8942a;
+            --nova-accent-2: #f0a84a;
+            --nova-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            --nova-glass-bg: rgba(40,30,20,0.5);
+            --nova-glass-border: rgba(255,200,150,0.1);
+        }
+        .theme-mono {
+            --nova-bg: #111111;
+            --nova-surface: #1a1a1a;
+            --nova-surface-2: #222222;
+            --nova-panel: rgba(20,20,20,0.7);
+            --nova-text: #e0e0e0;
+            --nova-muted: #888888;
+            --nova-border: rgba(255,255,255,0.06);
+            --nova-accent: #aaaaaa;
+            --nova-accent-2: #cccccc;
+            --nova-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            --nova-glass-bg: rgba(30,30,30,0.6);
+            --nova-glass-border: rgba(255,255,255,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: var(--nova-font);
+            background: var(--nova-bg);
+            color: var(--nova-text);
+            transition: background var(--nova-duration-normal) var(--nova-ease), color var(--nova-duration-normal) var(--nova-ease);
+        }
+        input, textarea, [contenteditable="true"] {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--nova-scrollbar-track);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--nova-scrollbar-thumb);
+            border-radius: 4px;
+        }
+
+        /* ========== BOOT SCREEN ========== */
+        #boot-screen {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.6s ease;
+        }
+        #boot-screen .boot-logo {
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: 0.5em;
+            font-family: var(--nova-font-display);
+            background: linear-gradient(135deg, #6d5efc, #a99aff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: bootPulse 2s infinite;
+        }
+        #boot-screen .boot-sub {
+            margin-top: 16px;
+            color: #888;
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+        }
+        @keyframes bootPulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        /* ========== DESKTOP ========== */
+        #desktop {
+            position: fixed;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            transition: background-image 0.5s ease;
+        }
+        #desktop-wallpaper {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+            transition: background-image 0.5s ease, filter 0.5s ease;
+        }
+        #desktop-icons {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            gap: 8px;
+            z-index: 5;
+            max-height: calc(100% - 120px);
+        }
+        .desktop-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 80px;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: background var(--nova-duration-fast) var(--nova-ease);
+        }
+        .desktop-icon:hover {
+            background: rgba(255,255,255,0.08);
+        }
+        .desktop-icon .icon {
+            font-size: 32px;
+            color: var(--nova-text);
+            margin-bottom: 4px;
+        }
+        .desktop-icon .label {
+            font-size: 11px;
+            color: var(--nova-text);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+            word-break: break-word;
+        }
+
+        /* ========== WINDOWS ========== */
+        .nova-window {
+            position: absolute;
+            background: var(--nova-surface);
+            border-radius: var(--nova-window-radius);
+            box-shadow: var(--nova-window-shadow);
+            border: 1px solid var(--nova-border);
+            display: flex;
+            flex-direction: column;
+            min-width: 280px;
+            min-height: 180px;
+            overflow: hidden;
+            z-index: 10;
+            backdrop-filter: blur(var(--nova-blur));
+            -webkit-backdrop-filter: blur(var(--nova-blur));
+            transition: box-shadow var(--nova-duration-fast) var(--nova-ease), border-color var(--nova-duration-fast) var(--nova-ease);
+        }
+        .nova-window.active {
+            z-index: 100;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            border-color: var(--nova-accent);
+        }
+        .nova-window.minimized {
+            display: none;
+        }
+        .nova-window.maximized {
+            border-radius: 0;
+            box-shadow: none;
+        }
+        .window-titlebar {
+            height: var(--nova-titlebar-height);
+            background: var(--nova-surface-2);
+            display: flex;
+            align-items: center;
+            padding: 0 8px;
+            border-bottom: 1px solid var(--nova-border);
+            cursor: grab;
+            user-select: none;
+            flex-shrink: 0;
+        }
+        .window-titlebar:active {
+            cursor: grabbing;
+        }
+        .window-title {
+            flex: 1;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--nova-text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 8px;
+        }
+        .window-controls {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .window-btn {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: transparent;
+            transition: background 0.2s, color 0.2s;
+        }
+        .window-btn:hover {
+            color: rgba(0,0,0,0.5);
+        }
+        .window-close {
+            background: #ff5f57;
+        }
+        .window-minimize {
+            background: #febc2e;
+        }
+        .window-maximize {
+            background: #28c840;
+        }
+        .window-content {
+            flex: 1;
+            overflow: auto;
+            position: relative;
+            background: transparent;
+        }
+        .resize-handle {
+            position: absolute;
+            z-index: 20;
+            background: transparent;
+        }
+        .resize-handle.nw, .resize-handle.ne, .resize-handle.sw, .resize-handle.se {
+            width: 12px;
+            height: 12px;
+        }
+        .resize-handle.n { top: -3px; left: 0; right: 0; height: 6px; cursor: ns-resize; }
+        .resize-handle.s { bottom: -3px; left: 0; right: 0; height: 6px; cursor: ns-resize; }
+        .resize-handle.e { right: -3px; top: 0; bottom: 0; width: 6px; cursor: ew-resize; }
+        .resize-handle.w { left: -3px; top: 0; bottom: 0; width: 6px; cursor: ew-resize; }
+        .resize-handle.nw { top: -3px; left: -3px; cursor: nwse-resize; }
+        .resize-handle.ne { top: -3px; right: -3px; cursor: nesw-resize; }
+        .resize-handle.sw { bottom: -3px; left: -3px; cursor: nesw-resize; }
+        .resize-handle.se { bottom: -3px; right: -3px; cursor: nwse-resize; }
+
+        /* ========== DOCK ========== */
+        #dock {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--nova-panel);
+            backdrop-filter: blur(var(--nova-blur));
+            -webkit-backdrop-filter: blur(var(--nova-blur));
+            border: 1px solid var(--nova-glass-border);
+            border-radius: 20px;
+            padding: 8px;
+            display: flex;
+            gap: 6px;
+            z-index: 1000;
+            box-shadow: var(--nova-shadow);
+            transition: all var(--nova-duration-normal) var(--nova-ease);
+        }
+        .dock-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 22px;
+            background: transparent;
+            border: none;
+            color: var(--nova-text);
+            transition: all var(--nova-duration-fast) var(--nova-ease);
+            position: relative;
+        }
+        .dock-icon:hover {
+            background: var(--nova-surface-2);
+            transform: translateY(-4px);
+        }
+        .dock-icon.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--nova-accent);
+        }
+        .dock-icon .lucide {
+            font-size: inherit;
+        }
+
+        /* ========== SYSTEM TRAY ========== */
+        #system-tray {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            gap: 8px;
+            z-index: 1000;
+            background: var(--nova-panel);
+            backdrop-filter: blur(var(--nova-blur));
+            border: 1px solid var(--nova-glass-border);
+            border-radius: 16px;
+            padding: 6px 10px;
+            align-items: center;
+            font-size: 13px;
+            color: var(--nova-text);
+        }
+        #system-tray .tray-item {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ========== LAUNCHER ========== */
+        #launcher-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 10vh;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--nova-duration-normal) var(--nova-ease);
+        }
+        #launcher-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #launcher {
+            width: 560px;
+            max-width: 90vw;
+            background: var(--nova-surface);
+            border-radius: var(--nova-radius-lg);
+            border: 1px solid var(--nova-border);
+            box-shadow: var(--nova-shadow);
+            overflow: hidden;
+        }
+        #launcher-search {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 18px;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--nova-text);
+            font-family: var(--nova-font);
+        }
+        #launcher-results {
+            max-height: 60vh;
+            overflow-y: auto;
+            padding: 0 8px 8px;
+        }
+        .launcher-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--nova-text);
+            transition: background var(--nova-duration-fast) var(--nova-ease);
+        }
+        .launcher-item:hover, .launcher-item.selected {
+            background: var(--nova-surface-2);
+        }
+        .launcher-item .icon {
+            font-size: 22px;
+        }
+        .launcher-item .name {
+            font-weight: 500;
+        }
+        .launcher-item .category {
+            font-size: 11px;
+            color: var(--nova-muted);
+        }
+
+        /* ========== COMMAND PALETTE ========== */
+        #command-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 2100;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 15vh;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--nova-duration-normal) var(--nova-ease);
+        }
+        #command-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #command-palette {
+            width: 500px;
+            background: var(--nova-surface);
+            border-radius: var(--nova-radius-lg);
+            border: 1px solid var(--nova-border);
+            box-shadow: var(--nova-shadow);
+            overflow: hidden;
+        }
+        #command-input {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 16px;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--nova-text);
+        }
+        #command-results {
+            max-height: 50vh;
+            overflow-y: auto;
+            padding: 0 8px 8px;
+        }
+
+        /* ========== NOTIFICATIONS ========== */
+        #notification-center {
+            position: fixed;
+            top: 12px;
+            right: 120px;
+            width: 320px;
+            max-height: 80vh;
+            background: var(--nova-surface);
+            border-radius: var(--nova-radius-lg);
+            border: 1px solid var(--nova-border);
+            box-shadow: var(--nova-shadow);
+            z-index: 3000;
+            overflow-y: auto;
+            display: none;
+        }
+        #notification-center.open {
+            display: block;
+        }
+        .notification-item {
+            padding: 12px;
+            border-bottom: 1px solid var(--nova-border);
+            color: var(--nova-text);
+        }
+        .notification-item .title {
+            font-weight: 600;
+        }
+        .notification-item .body {
+            font-size: 13px;
+            color: var(--nova-muted);
+        }
+        .notification-item .actions {
+            margin-top: 6px;
+            display: flex;
+            gap: 8px;
+        }
+
+        /* ========== LOCK SCREEN ========== */
+        #lock-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(20px);
+            z-index: 9000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        #lock-screen.locked {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #lock-screen .time {
+            font-size: 5rem;
+            font-weight: 200;
+            color: #fff;
+        }
+        #lock-screen .date {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+        #unlock-btn {
+            padding: 10px 30px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* ========== APP-SPECIFIC STYLES ========== */
+        .app-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            border-bottom: 1px solid var(--nova-border);
+            background: var(--nova-surface-2);
+            flex-wrap: wrap;
+        }
+        .app-content {
+            padding: 12px;
+            height: 100%;
+            overflow: auto;
+        }
+        .btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--nova-border);
+            background: var(--nova-surface);
+            color: var(--nova-text);
+            cursor: pointer;
+            font-size: 13px;
+            transition: all var(--nova-duration-fast);
+        }
+        .btn:hover {
+            background: var(--nova-surface-2);
+        }
+        .btn.primary {
+            background: var(--nova-accent);
+            color: #fff;
+            border-color: var(--nova-accent);
+        }
+        input, textarea, select {
+            background: var(--nova-surface);
+            border: 1px solid var(--nova-border);
+            color: var(--nova-text);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-family: var(--nova-font);
+            outline: none;
+        }
+        input:focus, textarea:focus {
+            border-color: var(--nova-accent);
+        }
+
+        /* Files app */
+        #files-sidebar {
+            width: 200px;
+            border-right: 1px solid var(--nova-border);
+            overflow-y: auto;
+            padding: 8px;
+        }
+        #files-main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+        .file-item:hover {
+            background: var(--nova-surface-2);
+        }
+        .file-item.selected {
+            background: var(--nova-accent);
+            color: white;
+        }
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 8px;
+        }
+        .file-grid-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.1s;
+        }
+        .file-grid-item:hover {
+            background: var(--nova-surface-2);
+        }
+        .file-grid-item .file-icon {
+            font-size: 28px;
+        }
+        .file-grid-item .file-name {
+            font-size: 11px;
+            margin-top: 4px;
+            word-break: break-word;
+        }
+
+        /* Terminal */
+        #terminal-output {
+            font-family: var(--nova-font-mono);
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            padding: 8px;
+            color: #d0d0e0;
+            background: #0a0a0f;
+            height: 100%;
+            overflow-y: auto;
+        }
+        #terminal-input-line {
+            display: flex;
+            align-items: center;
+            font-family: var(--nova-font-mono);
+            font-size: 13px;
+            padding: 4px 8px;
+            background: #0a0a0f;
+            color: #d0d0e0;
+        }
+        #terminal-prompt {
+            color: #6d5efc;
+            margin-right: 6px;
+        }
+        #terminal-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #d0d0e0;
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        /* Code Editor */
+        #code-editor {
+            display: flex;
+            height: 100%;
+        }
+        #code-line-numbers {
+            width: 40px;
+            padding: 8px 4px;
+            text-align: right;
+            font-family: var(--nova-font-mono);
+            font-size: 13px;
+            color: var(--nova-muted);
+            background: var(--nova-surface-2);
+            user-select: none;
+            overflow: hidden;
+        }
+        #code-textarea {
+            flex: 1;
+            border: none;
+            outline: none;
+            resize: none;
+            font-family: var(--nova-font-mono);
+            font-size: 13px;
+            padding: 8px;
+            background: var(--nova-surface);
+            color: var(--nova-text);
+            white-space: pre;
+            overflow: auto;
+        }
+
+        /* Settings */
+        .settings-sidebar {
+            width: 180px;
+            border-right: 1px solid var(--nova-border);
+            padding: 8px;
+        }
+        .settings-main {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+        }
+        .setting-item {
+            margin-bottom: 16px;
+        }
+        .setting-label {
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        .theme-preview {
+            width: 100px;
+            height: 60px;
+            border-radius: 8px;
+            border: 2px solid var(--nova-border);
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .theme-preview.active {
+            border-color: var(--nova-accent);
+        }
+
+        /* Paint */
+        #paint-canvas {
+            border: 1px solid var(--nova-border);
+            background: white;
+            cursor: crosshair;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #dock {
+                bottom: 8px;
+                padding: 4px;
+            }
+            .dock-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 18px;
+            }
+            #launcher {
+                width: 95vw;
+            }
+            #system-tray {
+                top: 4px;
+                right: 4px;
+                font-size: 11px;
+                padding: 4px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Boot Screen -->
+    <div id="boot-screen">
+        <div class="boot-logo">N O V A</div>
+        <div class="boot-sub">A NEW KIND OF COMPUTING</div>
+    </div>
+
+    <!-- Desktop -->
+    <div id="desktop">
+        <div id="desktop-wallpaper"></div>
+        <div id="desktop-icons"></div>
+        <div id="windows-container"></div>
+    </div>
+
+    <!-- Dock -->
+    <div id="dock"></div>
+
+    <!-- System Tray -->
+    <div id="system-tray">
+        <div class="tray-item" id="tray-workspace">1</div>
+        <div class="tray-item" id="tray-audio"><i class="lucide lucide-volume-2"></i></div>
+        <div class="tray-item" id="tray-notifications"><i class="lucide lucide-bell"></i></div>
+        <div class="tray-item" id="tray-clock"></div>
+    </div>
+
+    <!-- Launcher Overlay -->
+    <div id="launcher-overlay">
+        <div id="launcher">
+            <input id="launcher-search" placeholder="Search apps, files, commands..." autofocus>
+            <div id="launcher-results"></div>
+        </div>
+    </div>
+
+    <!-- Command Palette Overlay -->
+    <div id="command-overlay">
+        <div id="command-palette">
+            <input id="command-input" placeholder="Type command...">
+            <div id="command-results"></div>
+        </div>
+    </div>
+
+    <!-- Notification Center -->
+    <div id="notification-center"></div>
+
+    <!-- Lock Screen -->
+    <div id="lock-screen">
+        <div class="time" id="lock-time"></div>
+        <div class="date" id="lock-date"></div>
+        <button id="unlock-btn">Unlock</button>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ==================== UTILITIES ====================
+            const $ = (sel) => document.querySelector(sel);
+            const $$ = (sel) => document.querySelectorAll(sel);
+            const uuid = () => Math.random().toString(36).substring(2) + Date.now().toString(36);
+            const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+            function debounce(fn, ms) {
+                let timer;
+                return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), ms); };
+            }
+
+            // ==================== EVENT BUS ====================
+            class EventBus {
+                constructor() { this.events = {}; }
+                on(event, callback) {
+                    if (!this.events[event]) this.events[event] = [];
+                    this.events[event].push(callback);
+                    return () => this.off(event, callback);
+                }
+                off(event, callback) {
+                    if (this.events[event]) this.events[event] = this.events[event].filter(cb => cb !== callback);
+                }
+                emit(event, data) {
+                    if (this.events[event]) this.events[event].forEach(cb => cb(data));
+                }
+            }
+            const bus = new EventBus();
+
+            // ==================== SETTINGS MANAGER ====================
+            const DEFAULT_SETTINGS = {
+                theme: 'dark', // dark, light, midnight, glass, solar, mono
+                accent: '#6d5efc',
+                wallpaper: 'default', // or custom URL
+                dockPosition: 'bottom',
+                transparency: true,
+                animations: true,
+                reducedMotion: false,
+                fontSize: 'medium',
+                volume: 50,
+                dnd: false,
+                focusMode: false,
+                currentWorkspace: 1,
+                workspaces: [
+                    { id: 1, name: 'Main' },
+                    { id: 2, name: 'Work' },
+                    { id: 3, name: 'Development' },
+                    { id: 4, name: 'Creative' }
+                ],
+                clockFormat: '24h',
+                showSeconds: false,
+                desktopIcons: true,
+                snapEnabled: true,
+                windowSnap: true,
+                recentFiles: [],
+                recentApps: [],
+                favorites: [],
+                pinDesktop: []
+            };
+
+            class SettingsManager {
+                constructor() {
+                    this.settings = { ...DEFAULT_SETTINGS };
+                    this.load();
+                }
+                load() {
+                    try {
+                        const saved = localStorage.getItem('nova-settings');
+                        if (saved) {
+                            const parsed = JSON.parse(saved);
+                            // Merge with defaults, handling nested objects safely
+                            this.settings = { ...DEFAULT_SETTINGS, ...parsed };
+                            // Ensure workspaces array exists
+                            if (!Array.isArray(this.settings.workspaces) || this.settings.workspaces.length < 1) {
+                                this.settings.workspaces = DEFAULT_SETTINGS.workspaces;
+                            }
+                        }
+                    } catch(e) { console.warn('Settings load failed, using defaults', e); }
+                }
+                save() {
+                    localStorage.setItem('nova-settings', JSON.stringify(this.settings));
+                }
+                get(key) { return this.settings[key]; }
+                set(key, value) {
+                    this.settings[key] = value;
+                    this.save();
+                    bus.emit('settings:change', { key, value });
+                }
+                update(partial) {
+                    this.settings = { ...this.settings, ...partial };
+                    this.save();
+                    bus.emit('settings:change', partial);
+                }
+                reset() {
+                    this.settings = { ...DEFAULT_SETTINGS };
+                    this.save();
+                    bus.emit('settings:reset');
+                }
+            }
+            const settingsManager = new SettingsManager();
+
+            // ==================== THEME ENGINE ====================
+            const themeEngine = {
+                applyTheme(theme) {
+                    document.body.classList.remove('theme-dark', 'theme-light', 'theme-midnight', 'theme-glass', 'theme-solar', 'theme-mono');
+                    document.body.classList.add('theme-' + theme);
+                    // Set CSS variable for accent
+                    document.documentElement.style.setProperty('--nova-accent', settingsManager.get('accent') || '#6d5efc');
+                    // Apply wallpaper
+                    const wallpaper = settingsManager.get('wallpaper');
+                    this.setWallpaper(wallpaper);
+                    // Reduced motion
+                    if (settingsManager.get('reducedMotion')) {
+                        document.documentElement.style.setProperty('--nova-duration-fast', '0ms');
+                        document.documentElement.style.setProperty('--nova-duration-normal', '0ms');
+                        document.documentElement.style.setProperty('--nova-duration-slow', '0ms');
+                    } else {
+                        document.documentElement.style.setProperty('--nova-duration-fast', '120ms');
+                        document.documentElement.style.setProperty('--nova-duration-normal', '240ms');
+                        document.documentElement.style.setProperty('--nova-duration-slow', '420ms');
+                    }
+                    // Font size
+                    const fs = settingsManager.get('fontSize');
+                    document.documentElement.style.fontSize = fs === 'large' ? '18px' : fs === 'small' ? '14px' : '16px';
+                },
+                setWallpaper(wallpaper) {
+                    const desktopWallpaper = document.getElementById('desktop-wallpaper');
+                    if (!wallpaper || wallpaper === 'default') {
+                        // Default gradient
+                        desktopWallpaper.style.backgroundImage = 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0a0a0f 100%)';
+                    } else if (wallpaper.startsWith('url(') || wallpaper.startsWith('http')) {
+                        desktopWallpaper.style.backgroundImage = `url(${wallpaper})`;
+                    } else if (wallpaper.startsWith('linear-gradient') || wallpaper.startsWith('radial-gradient')) {
+                        desktopWallpaper.style.backgroundImage = wallpaper;
+                    } else {
+                        desktopWallpaper.style.backgroundImage = 'linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0a0a0f 100%)';
+                    }
+                },
+                updateAccent(accent) {
+                    document.documentElement.style.setProperty('--nova-accent', accent);
+                    document.documentElement.style.setProperty('--nova-accent-2', accent + 'cc');
+                }
+            };
+
+            // ==================== FILE SYSTEM ====================
+            class FileSystem {
+                constructor() {
+                    this.db = null;
+                    this.files = [];
+                    this.ready = this.init();
+                }
+                async init() {
+                    try {
+                        // Use IndexedDB
+                        const request = indexedDB.open('nova-filesystem', 1);
+                        request.onupgradeneeded = (e) => {
+                            const db = e.target.result;
+                            if (!db.objectStoreNames.contains('files')) {
+                                const store = db.createObjectStore('files', { keyPath: 'id' });
+                                store.createIndex('parentId', 'parentId', { unique: false });
+                                store.createIndex('name', 'name', { unique: false });
+                            }
+                        };
+                        this.db = await new Promise((resolve, reject) => {
+                            request.onsuccess = () => resolve(request.result);
+                            request.onerror = () => reject(request.error);
+                        });
+                        await this.loadFiles();
+                        // Ensure root and default folders exist
+                        if (!this.getFileById('root')) {
+                            const root = { id: 'root', name: 'Home', type: 'folder', parentId: null, createdAt: Date.now(), modifiedAt: Date.now(), metadata: {} };
+                            await this._putFile(root);
+                            this.files.push(root);
+                        }
+                        const root = this.getFileById('root');
+                        const defaultFolders = ['Desktop', 'Documents', 'Downloads', 'Pictures', 'Music', 'Videos', 'Projects', 'Applications', 'Trash'];
+                        for (const folderName of defaultFolders) {
+                            if (!this.files.find(f => f.parentId === root.id && f.name === folderName)) {
+                                const folder = { id: uuid(), name: folderName, type: 'folder', parentId: root.id, createdAt: Date.now(), modifiedAt: Date.now(), metadata: {} };
+                                await this._putFile(folder);
+                                this.files.push(folder);
+                            }
+                        }
+                        console.log('Filesystem ready. Files:', this.files.length);
+                    } catch(e) {
+                        console.warn('IndexedDB unavailable, falling back to in-memory', e);
+                        this.files = [];
+                        const root = { id: 'root', name: 'Home', type: 'folder', parentId: null, createdAt: Date.now(), modifiedAt: Date.now(), metadata: {} };
+                        this.files.push(root);
+                        const defaultFolders = ['Desktop', 'Documents', 'Downloads', 'Pictures', 'Music', 'Videos', 'Projects', 'Applications', 'Trash'];
+                        defaultFolders.forEach(fn => {
+                            this.files.push({ id: uuid(), name: fn, type: 'folder', parentId: root.id, createdAt: Date.now(), modifiedAt: Date.now(), metadata: {} });
+                        });
+                    }
+                }
+                async _putFile(file) {
+                    if (this.db) {
+                        return new Promise((resolve, reject) => {
+                            const tx = this.db.transaction('files', 'readwrite');
+                            tx.objectStore('files').put(file);
+                            tx.oncomplete = () => resolve();
+                            tx.onerror = () => reject(tx.error);
+                        });
+                    } else {
+                        return Promise.resolve();
+                    }
+                }
+                async _deleteFile(id) {
+                    if (this.db) {
+                        return new Promise((resolve, reject) => {
+                            const tx = this.db.transaction('files', 'readwrite');
+                            tx.objectStore('files').delete(id);
+                            tx.oncomplete = () => resolve();
+                            tx.onerror = () => reject(tx.error);
+                        });
+                    } else {
+                        return Promise.resolve();
+                    }
+                }
+                async _updateFile(file) {
+                    return this._putFile(file);
+                }
+                async loadFiles() {
+                    if (this.db) {
+                        this.files = await new Promise((resolve, reject) => {
+                            const tx = this.db.transaction('files', 'readonly');
+                            const store = tx.objectStore('files');
+                            const request = store.getAll();
+                            request.onsuccess = () => resolve(request.result || []);
+                            request.onerror = () => reject(request.error);
+                        });
+                    } else {
+                        this.files = [];
+                    }
+                }
+                getFileById(id) {
+                    return this.files.find(f => f.id === id);
+                }
+                getChildren(parentId) {
+                    return this.files.filter(f => f.parentId === parentId);
+                }
+                async createFile(name, type, parentId, content = '', metadata = {}) {
+                    const file = {
+                        id: uuid(),
+                        name,
+                        type,
+                        parentId,
+                        content,
+                        createdAt: Date.now(),
+                        modifiedAt: Date.now(),
+                        metadata
+                    };
+                    this.files.push(file);
+                    await this._putFile(file);
+                    bus.emit('file:create', file);
+                    return file;
+                }
+                async createFolder(name, parentId) {
+                    return this.createFile(name, 'folder', parentId, '', {});
+                }
+                async deleteFile(id) {
+                    const file = this.getFileById(id);
+                    if (!file) return;
+                    // Move to trash instead of immediate deletion
+                    const trashFolder = this.files.find(f => f.parentId === 'root' && f.name === 'Trash');
+                    if (trashFolder && file.parentId !== trashFolder.id && file.id !== trashFolder.id) {
+                        file.parentId = trashFolder.id;
+                        file.modifiedAt = Date.now();
+                        await this._updateFile(file);
+                        bus.emit('file:move', file);
+                    } else {
+                        // Permanent delete recursively
+                        await this._deleteRecursive(id);
+                        bus.emit('file:delete', file);
+                    }
+                }
+                async _deleteRecursive(id) {
+                    const children = this.files.filter(f => f.parentId === id);
+                    for (const child of children) {
+                        await this._deleteRecursive(child.id);
+                    }
+                    const idx = this.files.findIndex(f => f.id === id);
+                    if (idx !== -1) this.files.splice(idx, 1);
+                    await this._deleteFile(id);
+                }
+                async renameFile(id, newName) {
+                    const file = this.getFileById(id);
+                    if (file) {
+                        file.name = newName;
+                        file.modifiedAt = Date.now();
+                        await this._updateFile(file);
+                        bus.emit('file:rename', file);
+                    }
+                }
+                async moveFile(id, newParentId) {
+                    const file = this.getFileById(id);
+                    if (file) {
+                        file.parentId = newParentId;
+                        file.modifiedAt = Date.now();
+                        await this._updateFile(file);
+                        bus.emit('file:move', file);
+                    }
+                }
+                async copyFile(id, newParentId) {
+                    const file = this.getFileById(id);
+                    if (file) {
+                        const newFile = { ...file, id: uuid(), parentId: newParentId, name: file.name + ' (copy)', createdAt: Date.now(), modifiedAt: Date.now() };
+                        this.files.push(newFile);
+                        await this._putFile(newFile);
+                        bus.emit('file:create', newFile);
+                        return newFile;
+                    }
+                }
+                async writeFile(id, content) {
+                    const file = this.getFileById(id);
+                    if (file && file.type === 'file') {
+                        file.content = content;
+                        file.modifiedAt = Date.now();
+                        await this._updateFile(file);
+                        bus.emit('file:write', file);
+                    }
+                }
+                async readFile(id) {
+                    const file = this.getFileById(id);
+                    return file ? file.content : null;
+                }
+                search(query) {
+                    const lower = query.toLowerCase();
+                    return this.files.filter(f => f.name.toLowerCase().includes(lower) || (f.content && typeof f.content === 'string' && f.content.toLowerCase().includes(lower)));
+                }
+            }
+
+            // ==================== APPLICATION REGISTRY ====================
+            const appRegistry = {};
+            function registerApp(appDef) {
+                appRegistry[appDef.id] = appDef;
+            }
+
+            // ==================== WINDOW MANAGER ====================
+            class WindowManager {
+                constructor() {
+                    this.windows = [];
+                    this.activeWindowId = null;
+                    this.zCounter = 100;
+                    this.windowStates = {};
+                    this.loadWindowStates();
+                    this.initEventListeners();
+                }
+                loadWindowStates() {
+                    try {
+                        const saved = localStorage.getItem('nova-window-states');
+                        if (saved) this.windowStates = JSON.parse(saved);
+                    } catch(e) { console.warn('Window state load failed', e); }
+                }
+                saveWindowStates() {
+                    localStorage.setItem('nova-window-states', JSON.stringify(this.windowStates));
+                }
+                createWindow(appId, options = {}) {
+                    const appDef = appRegistry[appId];
+                    if (!appDef) throw new Error('App not registered: ' + appId);
+                    if (appDef.singleton) {
+                        const existing = this.windows.find(w => w.appId === appId);
+                        if (existing) {
+                            this.focusWindow(existing.id);
+                            return existing;
+                        }
+                    }
+                    const win = {
+                        id: uuid(),
+                        appId,
+                        title: appDef.name,
+                        x: options.x || 80 + Math.random() * 40,
+                        y: options.y || 60 + Math.random() * 40,
+                        width: options.width || appDef.defaultWidth || 700,
+                        height: options.height || appDef.defaultHeight || 500,
+                        minWidth: appDef.minWidth || 280,
+                        minHeight: appDef.minHeight || 180,
+                        maximized: false,
+                        minimized: false,
+                        workspaceId: settingsManager.get('currentWorkspace'),
+                        zIndex: ++this.zCounter,
+                        element: null,
+                        contentElement: null
+                    };
+                    this.windows.push(win);
+                    this.renderWindow(win);
+                    this.focusWindow(win.id);
+                    this.updateDock();
+                    bus.emit('app:launch', { appId, windowId: win.id });
+                    return win;
+                }
+                renderWindow(win) {
+                    const container = document.getElementById('windows-container');
+                    const el = document.createElement('div');
+                    el.className = 'nova-window';
+                    el.id = 'window-' + win.id;
+                    el.style.left = win.x + 'px';
+                    el.style.top = win.y + 'px';
+                    el.style.width = win.width + 'px';
+                    el.style.height = win.height + 'px';
+                    el.style.zIndex = win.zIndex;
+                    el.dataset.windowId = win.id;
+                    if (win.maximized) el.classList.add('maximized');
+                    if (win.minimized) el.classList.add('minimized');
+                    el.innerHTML = `
+                        <div class="window-titlebar" data-window-id="${win.id}">
+                            <div class="window-controls">
+                                <button class="window-btn window-close" data-action="close">✕</button>
+                                <button class="window-btn window-minimize" data-action="minimize">–</button>
+                                <button class="window-btn window-maximize" data-action="maximize">□</button>
+                            </div>
+                            <span class="window-title">${win.title}</span>
+                            <div style="width:46px"></div>
+                        </div>
+                        <div class="window-content"></div>
+                        <div class="resize-handle n" data-resize="n"></div>
+                        <div class="resize-handle s" data-resize="s"></div>
+                        <div class="resize-handle e" data-resize="e"></div>
+                        <div class="resize-handle w" data-resize="w"></div>
+                        <div class="resize-handle nw" data-resize="nw"></div>
+                        <div class="resize-handle ne" data-resize="ne"></div>
+                        <div class="resize-handle sw" data-resize="sw"></div>
+                        <div class="resize-handle se" data-resize="se"></div>
+                    `;
+                    container.appendChild(el);
+                    win.element = el;
+                    win.contentElement = el.querySelector('.window-content');
+                    this.attachWindowEvents(win);
+                    // Launch app content
+                    const appDef = appRegistry[win.appId];
+                    if (appDef && appDef.launch) {
+                        try {
+                            appDef.launch(win.contentElement, win);
+                        } catch(err) {
+                            console.error('App launch error:', err);
+                            this.showErrorRecovery(win, err);
+                        }
+                    }
+                }
+                attachWindowEvents(win) {
+                    const el = win.element;
+                    // Titlebar drag
+                    const titlebar = el.querySelector('.window-titlebar');
+                    let isDragging = false, startX, startY, origX, origY;
+                    titlebar.addEventListener('mousedown', (e) => {
+                        if (e.target.closest('.window-btn')) return;
+                        isDragging = true;
+                        startX = e.clientX;
+                        startY = e.clientY;
+                        origX = win.x;
+                        origY = win.y;
+                        this.focusWindow(win.id);
+                        document.addEventListener('mousemove', onMouseMove);
+                        document.addEventListener('mouseup', onMouseUp);
+                        e.preventDefault();
+                    });
+                    const onMouseMove = (e) => {
+                        if (!isDragging) return;
+                        const dx = e.clientX - startX;
+                        const dy = e.clientY - startY;
+                        win.x = origX + dx;
+                        win.y = origY + dy;
+                        el.style.left = win.x + 'px';
+                        el.style.top = win.y + 'px';
+                        // Snap preview
+                        if (settingsManager.get('windowSnap')) this.snapWindow(win, e);
+                    };
+                    const onMouseUp = () => {
+                        isDragging = false;
+                        document.removeEventListener('mousemove', onMouseMove);
+                        document.removeEventListener('mouseup', onMouseUp);
+                        this.saveWindowState(win);
+                    };
+                    // Buttons
+                    el.querySelectorAll('.window-btn').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            const action = btn.dataset.action;
+                            if (action === 'close') this.closeWindow(win.id);
+                            else if (action === 'minimize') this.minimizeWindow(win.id);
+                            else if (action === 'maximize') this.toggleMaximize(win.id);
+                            e.stopPropagation();
+                        });
+                    });
+                    // Focus on click
+                    el.addEventListener('mousedown', () => this.focusWindow(win.id));
+                    // Resize handles
+                    el.querySelectorAll('.resize-handle').forEach(handle => {
+                        handle.addEventListener('mousedown', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            const direction = handle.dataset.resize;
+                            this.startResize(win, direction, e);
+                        });
+                    });
+                }
+                startResize(win, direction, e) {
+                    const startX = e.clientX, startY = e.clientY;
+                    const startW = win.width, startH = win.height;
+                    const startLeft = win.x, startTop = win.y;
+                    const onMove = (e) => {
+                        const dx = e.clientX - startX;
+                        const dy = e.clientY - startY;
+                        if (direction.includes('e')) win.width = Math.max(win.minWidth, startW + dx);
+                        if (direction.includes('s')) win.height = Math.max(win.minHeight, startH + dy);
+                        if (direction.includes('w')) { win.width = Math.max(win.minWidth, startW - dx); win.x = startLeft + dx; }
+                        if (direction.includes('n')) { win.height = Math.max(win.minHeight, startH - dy); win.y = startTop + dy; }
+                        // Clamp to viewport
+                        const maxW = window.innerWidth - win.x;
+                        const maxH = window.innerHeight - win.y;
+                        win.width = Math.min(win.width, maxW);
+                        win.height = Math.min(win.height, maxH);
+                        this.updateWindowPosition(win);
+                    };
+                    const onUp = () => {
+                        document.removeEventListener('mousemove', onMove);
+                        document.removeEventListener('mouseup', onUp);
+                        this.saveWindowState(win);
+                    };
+                    document.addEventListener('mousemove', onMove);
+                    document.addEventListener('mouseup', onUp);
+                }
+                snapWindow(win, e) {
+                    // Simple snap to edges: left half, right half, maximize
+                    if (!win.element) return;
+                    const threshold = 20;
+                    const x = e.clientX;
+                    const y = e.clientY;
+                    const vw = window.innerWidth;
+                    const vh = window.innerHeight;
+                    // Remove previous snap indicators
+                    win.element.classList.remove('snap-left', 'snap-right', 'snap-top', 'snap-bottom', 'snap-max');
+                    if (x < threshold) win.element.classList.add('snap-left');
+                    else if (x > vw - threshold) win.element.classList.add('snap-right');
+                    else if (y < threshold) win.element.classList.add('snap-top');
+                    else if (y > vh - threshold) win.element.classList.add('snap-max');
+                    else win.element.classList.add('snap-none');
+                }
+                focusWindow(windowId) {
+                    const win = this.windows.find(w => w.id === windowId);
+                    if (!win) return;
+                    this.windows.forEach(w => {
+                        if (w.element) w.element.classList.remove('active');
+                    });
+                    win.element.classList.add('active');
+                    win.zIndex = ++this.zCounter;
+                    win.element.style.zIndex = win.zIndex;
+                    this.activeWindowId = windowId;
+                    bus.emit('window:focus', { windowId });
+                }
+                updateWindowPosition(win) {
+                    if (win.element) {
+                        win.element.style.left = win.x + 'px';
+                        win.element.style.top = win.y + 'px';
+                        win.element.style.width = win.width + 'px';
+                        win.element.style.height = win.height + 'px';
+                    }
+                }
+                minimizeWindow(windowId) {
+                    const win = this.windows.find(w => w.id === windowId);
+                    if (!win) return;
+                    win.minimized = true;
+                    win.element.classList.add('minimized');
+                    this.updateDock();
+                    bus.emit('window:minimize', { windowId });
+                }
+                restoreWindow(windowId) {
+                    const win = this.windows.find(w => w.id === windowId);
+                    if (!win) return;
+                    win.minimized = false;
+                    win.element.classList.remove('minimized');
+                    this.focusWindow(windowId);
+                    this.updateDock();
+                }
+                toggleMaximize(windowId) {
+                    const win = this.windows.find(w => w.id === windowId);
+                    if (!win) return;
+                    win.maximized = !win.maximized;
+                    if (win.maximized) {
+                        win.element.classList.add('maximized');
+                        win.element.style.left = '0';
+                        win.element.style.top = '0';
+                        win.element.style.width = window.innerWidth + 'px';
+                        win.element.style.height = (window.innerHeight - 60) + 'px'; // subtract dock
+                        win.x = 0;
+                        win.y = 0;
+                        win.width = window.innerWidth;
+                        win.height = window.innerHeight - 60;
+                    } else {
+                        win.element.classList.remove('maximized');
+                        this.updateWindowPosition(win);
+                    }
+                    this.saveWindowState(win);
+                }
+                closeWindow(windowId) {
+                    const win = this.windows.find(w => w.id === windowId);
+                    if (!win) return;
+                    if (win.element) win.element.remove();
+                    this.windows = this.windows.filter(w => w.id !== windowId);
+                    if (this.activeWindowId === windowId) this.activeWindowId = null;
+                    this.updateDock();
+                    bus.emit('app:close', { appId: win.appId, windowId });
+                    // Save state removal
+                    delete this.windowStates[windowId];
+                    this.saveWindowStates();
+                }
+                getWindowById(id) { return this.windows.find(w => w.id === id); }
+                getWindowsForWorkspace(wsId) { return this.windows.filter(w => w.workspaceId === wsId); }
+                updateDock() {
+                    // Update dock indicators
+                    const dock = document.getElementById('dock');
+                    const icons = dock.querySelectorAll('.dock-icon');
+                    icons.forEach(icon => {
+                        const appId = icon.dataset.appId;
+                        const isRunning = this.windows.some(w => w.appId === appId && !w.minimized);
+                        icon.classList.toggle('active', isRunning);
+                    });
+                }
+                saveWindowState(win) {
+                    this.windowStates[win.id] = {
+                        x: win.x,
+                        y: win.y,
+                        width: win.width,
+                        height: win.height,
+                        maximized: win.maximized,
+                        workspaceId: win.workspaceId
+                    };
+                    this.saveWindowStates();
+                }
+                showErrorRecovery(win, error) {
+                    win.contentElement.innerHTML = `
+                        <div style="padding:20px; text-align:center;">
+                            <h3>NOVA recovered this application</h3>
+                            <p style="color:var(--nova-muted);">${error.message || 'Unknown error'}</p>
+                            <button class="btn" onclick="windowManager.closeWindow('${win.id}')">Close</button>
+                            <button class="btn primary" onclick="windowManager.restartApp('${win.appId}','${win.id}')">Restart</button>
+                        </div>
+                    `;
+                }
+                restartApp(appId, windowId) {
+                    const win = this.getWindowById(windowId);
+                    if (win) {
+                        const appDef = appRegistry[appId];
+                        win.contentElement.innerHTML = '';
+                        if (appDef.launch) {
+                            try { appDef.launch(win.contentElement, win); } catch(e) { this.showErrorRecovery(win, e); }
+                        }
+                    }
+                }
+                initEventListeners() {
+                    window.addEventListener('resize', () => {
+                        // Adjust maximized windows
+                        this.windows.forEach(win => {
+                            if (win.maximized) {
+                                win.element.style.width = window.innerWidth + 'px';
+                                win.element.style.height = (window.innerHeight - 60) + 'px';
+                            }
+                            // Clamp positions
+                            if (win.x + win.width > window.innerWidth) win.x = Math.max(0, window.innerWidth - win.width);
+                            if (win.y + win.height > window.innerHeight) win.y = Math.max(0, window.innerHeight - win.height);
+                            this.updateWindowPosition(win);
+                        });
+                    });
+                }
+            }
+
+            // ==================== WORKSPACE MANAGER ====================
+            const workspaceManager = {
+                init() {
+                    this.currentWorkspace = settingsManager.get('currentWorkspace');
+                    this.updateWorkspaceIndicators();
+                },
+                switchWorkspace(wsId) {
+                    this.currentWorkspace = wsId;
+                    settingsManager.set('currentWorkspace', wsId);
+                    // Hide windows not in this workspace
+                    const windows = windowManager.windows;
+                    windows.forEach(win => {
+                        if (win.element) {
+                            if (win.workspaceId === wsId && !win.minimized) {
+                                win.element.style.display = 'flex';
+                            } else {
+                                win.element.style.display = 'none';
+                            }
+                        }
+                    });
+                    this.updateWorkspaceIndicators();
+                    bus.emit('workspace:switch', { workspaceId: wsId });
+                },
+                createWorkspace(name) {
+                    const ws = { id: Date.now(), name };
+                    const workspaces = settingsManager.get('workspaces');
+                    workspaces.push(ws);
+                    settingsManager.set('workspaces', workspaces);
+                    this.updateWorkspaceIndicators();
+                    return ws;
+                },
+                deleteWorkspace(wsId) {
+                    let workspaces = settingsManager.get('workspaces');
+                    workspaces = workspaces.filter(w => w.id !== wsId);
+                    settingsManager.set('workspaces', workspaces);
+                    // Move windows to workspace 1
+                    windowManager.windows.forEach(win => {
+                        if (win.workspaceId === wsId) win.workspaceId = 1;
+                    });
+                    if (this.currentWorkspace === wsId) this.switchWorkspace(1);
+                    this.updateWorkspaceIndicators();
+                },
+                renameWorkspace(wsId, newName) {
+                    const workspaces = settingsManager.get('workspaces');
+                    const ws = workspaces.find(w => w.id === wsId);
+                    if (ws) ws.name = newName;
+                    settingsManager.set('workspaces', workspaces);
+                    this.updateWorkspaceIndicators();
+                },
+                updateWorkspaceIndicators() {
+                    const tray = document.getElementById('tray-workspace');
+                    if (tray) tray.textContent = this.currentWorkspace;
+                    // Update dock if needed
+                }
+            };
+
+            // ==================== DOCK & LAUNCHER ====================
+            function initDock() {
+                const dock = document.getElementById('dock');
+                dock.innerHTML = '';
+                // Launcher button
+                const launcherBtn = document.createElement('button');
+                launcherBtn.className = 'dock-icon';
+                launcherBtn.innerHTML = '<i class="lucide lucide-grid"></i>';
+                launcherBtn.title = 'Launcher (Ctrl+Space)';
+                launcherBtn.addEventListener('click', () => toggleLauncher(true));
+                dock.appendChild(launcherBtn);
+                // Add pinned apps (all registered apps for now)
+                Object.values(appRegistry).forEach(app => {
+                    const icon = document.createElement('button');
+                    icon.className = 'dock-icon';
+                    icon.dataset.appId = app.id;
+                    icon.innerHTML = `<i class="lucide ${app.icon}"></i>`;
+                    icon.title = app.name;
+                    icon.addEventListener('click', () => windowManager.createWindow(app.id));
+                    dock.appendChild(icon);
+                });
+                // Add system tray already separate
+                windowManager.updateDock();
+            }
+
+            function toggleLauncher(open) {
+                const overlay = document.getElementById('launcher-overlay');
+                if (open) {
+                    overlay.classList.add('open');
+                    document.getElementById('launcher-search').value = '';
+                    updateLauncherResults('');
+                    document.getElementById('launcher-search').focus();
+                } else {
+                    overlay.classList.remove('open');
+                }
+            }
+
+            function updateLauncherResults(query) {
+                const results = document.getElementById('launcher-results');
+                results.innerHTML = '';
+                const lower = query.toLowerCase();
+                let items = [];
+                // Apps
+                Object.values(appRegistry).forEach(app => {
+                    if (app.name.toLowerCase().includes(lower) || app.category.toLowerCase().includes(lower)) {
+                        items.push({ type: 'app', app, score: app.name.toLowerCase().startsWith(lower) ? 0 : 1 });
+                    }
+                });
+                // Files
+                const files = fs.search(lower);
+                files.forEach(file => {
+                    items.push({ type: 'file', file, score: 2 });
+                });
+                // Sort: apps first, then files, by score
+                items.sort((a,b) => a.score - b.score || (a.app?.name || a.file?.name).localeCompare(b.app?.name || b.file?.name));
+                if (items.length === 0) {
+                    results.innerHTML = '<div style="padding:20px; text-align:center; color:var(--nova-muted);">No results</div>';
+                    return;
+                }
+                items.forEach((item, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'launcher-item';
+                    if (idx === 0) div.classList.add('selected');
+                    if (item.type === 'app') {
+                        div.innerHTML = `<span class="icon"><i class="lucide ${item.app.icon}"></i></span><span class="name">${item.app.name}</span><span class="category">${item.app.category}</span>`;
+                        div.addEventListener('click', () => {
+                            windowManager.createWindow(item.app.id);
+                            toggleLauncher(false);
+                        });
+                    } else {
+                        div.innerHTML = `<span class="icon"><i class="lucide ${item.file.type === 'folder' ? 'lucide-folder' : 'lucide-file-text'}"></i></span><span class="name">${item.file.name}</span><span class="category">File</span>`;
+                        div.addEventListener('click', () => {
+                            openFile(item.file);
+                            toggleLauncher(false);
+                        });
+                    }
+                    div.addEventListener('mouseenter', () => {
+                        results.querySelectorAll('.launcher-item').forEach(el => el.classList.remove('selected'));
+                        div.classList.add('selected');
+                    });
+                    results.appendChild(div);
+                });
+            }
+
+            // ==================== COMMAND PALETTE ====================
+            function toggleCommandPalette(open) {
+                const overlay = document.getElementById('command-overlay');
+                if (open) {
+                    overlay.classList.add('open');
+                    document.getElementById('command-input').value = '';
+                    updateCommandResults('');
+                    document.getElementById('command-input').focus();
+                } else {
+                    overlay.classList.remove('open');
+                }
+            }
+
+            const commandRegistry = {
+                'open-files': () => windowManager.createWindow('nova.files'),
+                'open-terminal': () => windowManager.createWindow('nova.terminal'),
+                'open-notes': () => windowManager.createWindow('nova.notes'),
+                'open-code': () => windowManager.createWindow('nova.code'),
+                'open-settings': () => windowManager.createWindow('nova.settings'),
+                'open-calculator': () => windowManager.createWindow('nova.calculator'),
+                'open-tasks': () => windowManager.createWindow('nova.tasks'),
+                'open-calendar': () => windowManager.createWindow('nova.calendar'),
+                'open-clock': () => windowManager.createWindow('nova.clock'),
+                'open-paint': () => windowManager.createWindow('nova.paint'),
+                'open-about': () => windowManager.createWindow('nova.about'),
+                'open-inspector': () => windowManager.createWindow('nova.inspector'),
+                'open-taskmanager': () => windowManager.createWindow('nova.tasksmanager'),
+                'switch-workspace-1': () => workspaceManager.switchWorkspace(1),
+                'switch-workspace-2': () => workspaceManager.switchWorkspace(2),
+                'switch-workspace-3': () => workspaceManager.switchWorkspace(3),
+                'switch-workspace-4': () => workspaceManager.switchWorkspace(4),
+                'toggle-dark-mode': () => {
+                    const current = settingsManager.get('theme');
+                    settingsManager.set('theme', current === 'dark' ? 'light' : 'dark');
+                    themeEngine.applyTheme(settingsManager.get('theme'));
+                },
+                'create-folder': () => {
+                    const parent = fs.getFileById('root');
+                    if (parent) {
+                        fs.createFolder('New Folder', parent.id);
+                        notify('Folder created', 'New Folder created in Home');
+                    }
+                },
+                'lock-nova': () => lockScreen(),
+            };
+
+            function updateCommandResults(query) {
+                const results = document.getElementById('command-results');
+                results.innerHTML = '';
+                const lower = query.toLowerCase();
+                const commands = Object.entries(commandRegistry).filter(([cmd]) => cmd.includes(lower));
+                if (commands.length === 0) {
+                    results.innerHTML = '<div style="padding:20px; text-align:center; color:var(--nova-muted);">No commands found</div>';
+                    return;
+                }
+                commands.forEach(([cmd, fn], idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'launcher-item';
+                    if (idx === 0) div.classList.add('selected');
+                    div.innerHTML = `<span class="icon"><i class="lucide lucide-terminal"></i></span><span class="name">${cmd.replace(/-/g,' ')}</span>`;
+                    div.addEventListener('click', () => {
+                        fn();
+                        toggleCommandPalette(false);
+                    });
+                    div.addEventListener('mouseenter', () => {
+                        results.querySelectorAll('.launcher-item').forEach(el => el.classList.remove('selected'));
+                        div.classList.add('selected');
+                    });
+                    results.appendChild(div);
+                });
+            }
+
+            // ==================== NOTIFICATIONS ====================
+            function notify(title, body, actions = []) {
+                const center = document.getElementById('notification-center');
+                const notif = document.createElement('div');
+                notif.className = 'notification-item';
+                notif.innerHTML = `<div class="title">${title}</div><div class="body">${body}</div>`;
+                if (actions.length > 0) {
+                    const actionDiv = document.createElement('div');
+                    actionDiv.className = 'actions';
+                    actions.forEach(action => {
+                        const btn = document.createElement('button');
+                        btn.className = 'btn';
+                        btn.textContent = action.label;
+                        btn.addEventListener('click', action.onClick);
+                        actionDiv.appendChild(btn);
+                    });
+                    notif.appendChild(actionDiv);
+                }
+                center.prepend(notif);
+                // Show toast
+                if (!settingsManager.get('dnd')) {
+                    const toast = document.createElement('div');
+                    toast.style.cssText = `
+                        position: fixed; bottom: 80px; right: 20px; z-index: 5000;
+                        background: var(--nova-surface); border: 1px solid var(--nova-border);
+                        border-radius: 8px; padding: 12px 16px; box-shadow: var(--nova-shadow);
+                        animation: slideIn 0.3s ease;
+                    `;
+                    toast.innerHTML = `<strong>${title}</strong><br><span style="font-size:13px;color:var(--nova-muted)">${body}</span>`;
+                    document.body.appendChild(toast);
+                    setTimeout(() => toast.remove(), 3000);
+                }
+                bus.emit('notification:send', { title, body });
+            }
+
+            // ==================== LOCK SCREEN ====================
+            function lockScreen() {
+                const lock = document.getElementById('lock-screen');
+                const now = new Date();
+                document.getElementById('lock-time').textContent = now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+                document.getElementById('lock-date').textContent = now.toLocaleDateString([], {weekday:'long', month:'long', day:'numeric'});
+                lock.classList.add('locked');
+            }
+            function unlockScreen() {
+                document.getElementById('lock-screen').classList.remove('locked');
+            }
+
+            // ==================== FILE OPERATIONS / OPEN FILE ====================
+            function openFile(file) {
+                if (file.type === 'folder') {
+                    // Open file manager at that folder
+                    const win = windowManager.createWindow('nova.files', {});
+                    // Wait for app to render then navigate
+                    setTimeout(() => {
+                        const filesApp = win.contentElement;
+                        if (filesApp && filesApp.querySelector) {
+                            // We'll set a global current folder id
+                            if (window.__filesNavTo) window.__filesNavTo(file.id);
+                        }
+                    }, 100);
+                } else {
+                    // Determine app based on extension
+                    const ext = file.name.split('.').pop().toLowerCase();
+                    if (['txt', 'md', 'js', 'css', 'html', 'json'].includes(ext) || file.content) {
+                        windowManager.createWindow('nova.code', { fileId: file.id });
+                    } else if (['png', 'jpg', 'jpeg', 'gif', 'svg'].includes(ext)) {
+                        // Image viewer: we can implement a simple one
+                        windowManager.createWindow('nova.imageviewer', { fileId: file.id });
+                    } else if (['mp3', 'wav', 'ogg'].includes(ext)) {
+                        windowManager.createWindow('nova.media', { fileId: file.id });
+                    } else {
+                        notify('Cannot open file', 'No suitable application found for ' + file.name);
+                    }
+                }
+            }
+
+            // ==================== FILE SYSTEM INSTANCE ====================
+            const fs = new FileSystem();
+
+            // ==================== WINDOW MANAGER INSTANCE ====================
+            const windowManager = new WindowManager();
+
+            // ==================== APP REGISTRATION ====================
+            // We'll register all built-in apps now.
+
+            // Files App
+            registerApp({
+                id: 'nova.files',
+                name: 'Files',
+                icon: 'lucide-folder',
+                version: '1.0.0',
+                category: 'Productivity',
+                permissions: ['filesystem'],
+                singleton: true,
+                defaultWidth: 800,
+                defaultHeight: 500,
+                launch(container, win) {
+                    container.innerHTML = `
+                        <div style="display:flex; height:100%;">
+                            <div id="files-sidebar">
+                                <div style="padding:4px 8px; font-weight:600;">Quick Access</div>
+                                ${['Desktop','Documents','Downloads','Pictures','Music','Videos','Projects','Applications','Trash'].map(folder => {
+                                    const folderObj = fs.files.find(f => f.parentId === 'root' && f.name === folder);
+                                    return `<div class="file-item" data-folder-id="${folderObj?.id}"><i class="lucide lucide-folder"></i> ${folder}</div>`;
+                                }).join('')}
+                                <div style="padding:4px 8px; margin-top:8px; font-weight:600;">Home</div>
+                                <div class="file-item" data-folder-id="root"><i class="lucide lucide-home"></i> Home</div>
+                            </div>
+                            <div id="files-main">
+                                <div class="app-toolbar">
+                                    <button class="btn" id="files-back"><i class="lucide lucide-arrow-left"></i></button>
+                                    <button class="btn" id="files-new-folder"><i class="lucide lucide-folder-plus"></i> New Folder</button>
+                                    <button class="btn" id="files-new-file"><i class="lucide lucide-file-plus"></i> New File</button>
+                                    <button class="btn" id="files-refresh"><i class="lucide lucide-refresh-cw"></i></button>
+                                    <span id="files-path" style="margin-left:8px; font-size:13px; color:var(--nova-muted);">Home</span>
+                                    <div style="flex:1"></div>
+                                    <button class="btn" id="files-view-list"><i class="lucide lucide-list"></i></button>
+                                    <button class="btn" id="files-view-grid"><i class="lucide lucide-layout-grid"></i></button>
+                                </div>
+                                <div id="files-content" style="padding:8px; overflow-y:auto; height:calc(100% - 60px);"></div>
+                            </div>
+                        </div>
+                    `;
+                    let currentFolderId = 'root';
+                    let viewMode = 'list';
+                    const filesContent = container.querySelector('#files-content');
+                    const filesPath = container.querySelector('#files-path');
+                    function renderFolder() {
+                        filesContent.innerHTML = '';
+                        const children = fs.getChildren(currentFolderId);
+                        if (children.length === 0) {
+                            filesContent.innerHTML = '<div style="text-align:center; color:var(--nova-muted); padding:40px;">Empty folder</div>';
+                        }
+                        if (viewMode === 'list') {
+                            children.forEach(child => {
+                                const item = document.createElement('div');
+                                item.className = 'file-item';
+                                item.innerHTML = `<i class="lucide ${child.type === 'folder' ? 'lucide-folder' : 'lucide-file-text'}"></i> ${child.name}`;
+                                item.addEventListener('click', () => {
+                                    if (child.type === 'folder') {
+                                        currentFolderId = child.id;
+                                        renderFolder();
+                                    } else {
+                                        openFile(child);
+                                    }
+                                });
+                                item.addEventListener('contextmenu', (e) => {
+                                    e.preventDefault();
+                                    showContextMenu(e, child);
+                                });
+                                filesContent.appendChild(item);
+                            });
+                        } else {
+                            const grid = document.createElement('div');
+                            grid.className = 'file-grid';
+                            children.forEach(child => {
+                                const item = document.createElement('div');
+                                item.className = 'file-grid-item';
+                                item.innerHTML = `<span class="file-icon"><i class="lucide ${child.type === 'folder' ? 'lucide-folder' : 'lucide-file-text'}"></i></span><span class="file-name">${child.name}</span>`;
+                                item.addEventListener('click', () => {
+                                    if (child.type === 'folder') {
+                                        currentFolderId = child.id;
+                                        renderFolder();
+                                    } else {
+                                        openFile(child);
+                                    }
+                                });
+                                item.addEventListener('contextmenu', (e) => {
+                                    e.preventDefault();
+                                    showContextMenu(e, child);
+                                });
+                                grid.appendChild(item);
+                            });
+                            filesContent.appendChild(grid);
+                        }
+                        // Update path
+                        const getPath = (id) => {
+                            const file = fs.getFileById(id);
+                            if (!file) return '';
+                            if (file.parentId) return getPath(file.parentId) + '/' + file.name;
+                            return file.name;
+                        };
+                        filesPath.textContent = getPath(currentFolderId) || 'Home';
+                    }
+                    function showContextMenu(e, file) {
+                        const menu = document.createElement('div');
+                        menu.style.cssText = `position:fixed; z-index:5000; background:var(--nova-surface); border:1px solid var(--nova-border); border-radius:8px; padding:4px; box-shadow:var(--nova-shadow);`;
+                        const items = [
+                            { label: 'Open', action: () => { if(file.type==='folder'){ currentFolderId=file.id; renderFolder(); } else openFile(file); } },
+                            { label: 'Rename', action: () => { const newName = prompt('Rename:', file.name); if(newName && newName!==file.name) fs.renameFile(file.id, newName).then(renderFolder); } },
+                            { label: 'Copy', action: () => { fs.copyFile(file.id, file.parentId).then(() => notify('File copied', file.name + ' copied')); } },
+                            { label: 'Delete', action: () => { if(confirm('Move to Trash?')) fs.deleteFile(file.id).then(renderFolder); } },
+                            { label: 'Properties', action: () => { notify('Properties', `Name: ${file.name}\nType: ${file.type}\nSize: ${file.content?.length||0} bytes`); } }
+                        ];
+                        items.forEach(item => {
+                            const btn = document.createElement('button');
+                            btn.className = 'btn';
+                            btn.textContent = item.label;
+                            btn.style.display = 'block';
+                            btn.style.width = '100%';
+                            btn.style.textAlign = 'left';
+                            btn.style.border = 'none';
+                            btn.style.background = 'transparent';
+                            btn.style.padding = '4px 8px';
+                            btn.addEventListener('click', () => { item.action(); menu.remove(); });
+                            menu.appendChild(btn);
+                        });
+                        document.body.appendChild(menu);
+                        menu.style.left = e.clientX + 'px';
+                        menu.style.top = e.clientY + 'px';
+                        document.addEventListener('click', function closeMenu() { menu.remove(); document.removeEventListener('click', closeMenu); }, {once:true});
+                    }
+                    // Event listeners
+                    container.querySelector('#files-back').addEventListener('click', () => {
+                        const current = fs.getFileById(currentFolderId);
+                        if (current && current.parentId) currentFolderId = current.parentId;
+                        renderFolder();
+                    });
+                    container.querySelector('#files-new-folder').addEventListener('click', () => {
+                        const name = prompt('Folder name:', 'New Folder');
+                        if (name) fs.createFolder(name, currentFolderId).then(renderFolder);
+                    });
+                    container.querySelector('#files-new-file').addEventListener('click', () => {
+                        const name = prompt('File name:', 'untitled.txt');
+                        if (name) fs.createFile(name, 'file', currentFolderId, '').then(renderFolder);
+                    });
+                    container.querySelector('#files-refresh').addEventListener('click', renderFolder);
+                    container.querySelector('#files-view-list').addEventListener('click', () => { viewMode='list'; renderFolder(); });
+                    container.querySelector('#files-view-grid').addEventListener('click', () => { viewMode='grid'; renderFolder(); });
+                    // Sidebar navigation
+                    container.querySelectorAll('#files-sidebar .file-item').forEach(el => {
+                        el.addEventListener('click', () => {
+                            currentFolderId = el.dataset.folderId;
+                            renderFolder();
+                        });
+                    });
+                    // Support navigation from outside
+                    window.__filesNavTo = (folderId) => {
+                        currentFolderId = folderId;
+                        renderFolder();
+                    };
+                    renderFolder();
+                }
+            });
+
+            // Notes App
+            registerApp({
+                id: 'nova.notes',
+                name: 'Notes',
+                icon: 'lucide-file-text',
+                version: '1.0.0',
+                category: 'Productivity',
+                permissions: ['filesystem'],
+                defaultWidth: 600,
+                defaultHeight: 400,
+                launch(container, win) {
+                    container.innerHTML = `
+                        <div style="display:flex; height:100%; flex-direction:column;">
+                            <div class="app-toolbar">
+                                <input id="notes-title" placeholder="Untitled Note" style="flex:1; font-weight:600;">
+                                <button class="btn" id="notes-save"><i class="lucide lucide-save"></i> Save</button>
+                                <button class="btn" id="notes-clear"><i class="lucide lucide-trash"></i></button>
+                            </div>
+                            <textarea id="notes-content" style="flex:1; resize:none; border:none; padding:12px; font-family:var(--nova-font); font-size:14px; background:var(--nova-surface); color:var(--nova-text);"></textarea>
+                            <div style="padding:4px 12px; font-size:11px; color:var(--nova-muted);" id="notes-wordcount">0 words</div>
+                        </div>
+                    `;
+                    const titleInput = container.querySelector('#notes-title');
+                    const contentArea = container.querySelector('#notes-content');
+                    const wordcount = container.querySelector('#notes-wordcount');
+                    let currentNoteId = null;
+                    // Load note if fileId provided
+                    if (win.fileId) {
+                        const file = fs.getFileById(win.fileId);
+                        if (file) {
+                            currentNoteId = file.id;
+                            titleInput.value = file.name.replace(/\.txt$/, '');
+                            contentArea.value = file.content || '';
+                            updateWordCount();
+                        }
+                    }
+                    function updateWordCount() {
+                        const words = contentArea.value.trim() ? contentArea.value.trim().split(/\s+/).length : 0;
+                        wordcount.textContent = words + ' words';
+                    }
+                    contentArea.addEventListener('input', updateWordCount);
+                    container.querySelector('#notes-save').addEventListener('click', async () => {
+                        const name = titleInput.value.trim() || 'Untitled.txt';
+                        if (currentNoteId) {
+                            await fs.renameFile(currentNoteId, name);
+                            await fs.writeFile(currentNoteId, contentArea.value);
+                            notify('Note saved', name);
+                        } else {
+                            const root = fs.getFileById('root');
+                            const documents = fs.files.find(f => f.parentId === root.id && f.name === 'Documents') || root;
+                            const file = await fs.createFile(name, 'file', documents.id, contentArea.value);
+                            currentNoteId = file.id;
+                            notify('Note created', name);
+                        }
+                    });
+                    container.querySelector('#notes-clear').addEventListener('click', () => {
+                        titleInput.value = '';
+                        contentArea.value = '';
+                        currentNoteId = null;
+                        updateWordCount();
+                    });
+                    // Autosave every 2 seconds
+                    setInterval(() => {
+                        if (currentNoteId && contentArea.value !== fs.getFileById(currentNoteId)?.content) {
+                            fs.writeFile(currentNoteId, contentArea.value);
+                        }
+                    }, 2000);
+                }
+            });
+
+            // Code Editor App (simplified)
+            registerApp({
+                id: 'nova.code',
+                name: 'Code',
+                icon: 'lucide-code',
+                version: '1.0.0',
+                category: 'Developer',
+                permissions: ['filesystem'],
+                defaultWidth: 700,
+                defaultHeight: 500,
+                launch(container, win) {
+                    container.innerHTML = `
+                        <div style="display:flex; height:100%; flex-direction:column;">
+                            <div class="app-toolbar">
+                                <input id="code-filename" placeholder="untitled.txt" style="width:200px;">
+                                <button class="btn" id="code-save"><i class="lucide lucide-save"></i> Save</button>
+                                <button class="btn" id="code-new"><i class="lucide lucide-file-plus"></i> New</button>
+                            </div>
+                            <div id="code-editor">
+                                <div id="code-line-numbers"></div>
+                                <textarea id="code-textarea" spellcheck="false"></textarea>
+                            </div>
+                        </div>
+                    `;
+                    const filenameInput = container.querySelector('#code-filename');
+                    const textarea = container.querySelector('#code-textarea');
+                    const lineNumbers = container.querySelector('#code-line-numbers');
+                    let currentFileId = null;
+                    // Load file if fileId
+                    if (win.fileId) {
+                        const file = fs.getFileById(win.fileId);
+                        if (file) {
+                            currentFileId = file.id;
+                            filenameInput.value = file.name;
+                            textarea.value = file.content || '';
+                            updateLineNumbers();
+                        }
+                    }
+                    function updateLineNumbers() {
+                        const lines = textarea.value.split('\n').length;
+                        let html = '';
+                        for (let i = 1; i <= lines; i++) html += i + '<br>';
+                        lineNumbers.innerHTML = html;
+                    }
+                    textarea.addEventListener('input', updateLineNumbers);
+                    textarea.addEventListener('scroll', () => {
+                        lineNumbers.scrollTop = textarea.scrollTop;
+                    });
+                    container.querySelector('#code-save').addEventListener('click', async () => {
+                        const name = filenameInput.value.trim() || 'untitled.txt';
+                        if (currentFileId) {
+                            await fs.renameFile(currentFileId, name);
+                            await fs.writeFile(currentFileId, textarea.value);
+                            notify('File saved', name);
+                        } else {
+                            const root = fs.getFileById('root');
+                            const projects = fs.files.find(f => f.parentId === root.id && f.name === 'Projects') || root;
+                            const file = await fs.createFile(name, 'file', projects.id, textarea.value);
+                            currentFileId = file.id;
+                            notify('File created', name);
+                        }
+                    });
+                    container.querySelector('#code-new').addEventListener('click', () => {
+                        currentFileId = null;
+                        filenameInput.value = '';
+                        textarea.value = '';
+                        updateLineNumbers();
+                    });
+                    // Autosave every 2s
+                    setInterval(() => {
+                        if (currentFileId && textarea.value !== fs.getFileById(currentFileId)?.content) {
+                            fs.writeFile(currentFileId, textarea.value);
+                        }
+                    }, 2000);
+                }
+            });
+
+            // Terminal App
+            registerApp({
+                id: 'nova.terminal',
+                name: 'Terminal',
+                icon: 'lucide-terminal',
+                version: '1.0.0',
+                category: 'Developer',
+                permissions: ['filesystem', 'apps'],
+                defaultWidth: 700,
+                defaultHeight: 400,
+                launch(container, win) {
+                    container.innerHTML = `
+                        <div id="terminal-output" style="height:calc(100% - 30px);"></div>
+                        <div id="terminal-input-line">
+                            <span id="terminal-prompt">nova@user:~$</span>
+                            <input id="terminal-input" autofocus>
+                        </div>
+                    `;
+                    const output = container.querySelector('#terminal-output');
+                    const input = container.querySelector('#terminal-input');
+                    const prompt = container.querySelector('#terminal-prompt');
+                    let cwdId = 'root';
+                    let history = [];
+                    let historyIndex = -1;
+                    function getCwdPath() {
+                        const getPath = (id) => {
+                            const file = fs.getFileById(id);
+                            if (!file) return '';
+                            if (file.parentId) return getPath(file.parentId) + '/' + file.name;
+                            return file.name;
+                        };
+                        const path = getPath(cwdId);
+                        return path === 'Home' ? '~' : '~' + path.replace('Home','');
+                    }
+                    function updatePrompt() {
+                        prompt.textContent = 'nova@user:' + getCwdPath() + '$';
+                    }
+                    function print(text) {
+                        output.innerHTML += text + '\n';
+                        output.scrollTop = output.scrollHeight;
+                    }
+                    function printHtml(html) {
+                        output.innerHTML += html + '\n';
+                        output.scrollTop = output.scrollHeight;
+                    }
+                    async function executeCommand(cmdLine) {
+                        const parts = cmdLine.trim().split(/\s+/);
+                        const cmd = parts[0];
+                        const args = parts.slice(1);
+                        print(prompt.textContent + ' ' + cmdLine);
+                        switch (cmd) {
+                            case 'help':
+                                print('Available commands: help, clear, pwd, ls, cd, mkdir, touch, cat, echo, cp, mv, rm, tree, find, grep, whoami, date, history, apps, open, close, ps, kill, theme, settings');
+                                break;
+                            case 'clear':
+                                output.innerHTML = '';
+                                break;
+                            case 'pwd':
+                                print(getCwdPath());
+                                break;
+                            case 'ls': {
+                                const children = fs.getChildren(cwdId);
+                                children.forEach(c => print(c.name + (c.type === 'folder' ? '/' : '')));
+                                break;
+                            }
+                            case 'cd': {
+                                if (args.length === 0) {
+                                    cwdId = 'root';
+                                } else {
+                                    const target = args[0];
+                                    if (target === '..') {
+                                        const current = fs.getFileById(cwdId);
+                                        if (current && current.parentId) cwdId = current.parentId;
+                                    } else if (target === '~' || target === '/') {
+                                        cwdId = 'root';
+                                    } else {
+                                        const found = fs.files.find(f => f.parentId === cwdId && f.name === target && f.type === 'folder');
+                                        if (found) cwdId = found.id;
+                                        else print('cd: no such directory: ' + target);
+                                    }
+                                }
+                                updatePrompt();
+                                break;
+                            }
+                            case 'mkdir': {
+                                if (args.length === 0) { print('mkdir: missing operand'); break; }
+                                for (const name of args) {
+                                    await fs.createFolder(name, cwdId);
+                                }
+                                break;
+                            }
+                            case 'touch': {
+                                if (args.length === 0) { print('touch: missing operand'); break; }
+                                for (const name of args) {
+                                    await fs.createFile(name, 'file', cwdId, '');
+                                }
+                                break;
+                            }
+                            case 'cat': {
+                                if (args.length === 0) { print('cat: missing file'); break; }
+                                const file = fs.files.find(f => f.parentId === cwdId && f.name === args[0]);
+                                if (file && file.type === 'file') {
+                                    print(file.content || '');
+                                } else print('cat: ' + args[0] + ': No such file');
+                                break;
+                            }
+                            case 'echo': {
+                                const text = args.join(' ');
+                                if (text.includes('>')) {
+                                    const [content, redirect] = text.split('>').map(s => s.trim());
+                                    if (redirect) {
+                                        const file = fs.files.find(f => f.parentId === cwdId && f.name === redirect);
+                                        if (file) await fs.writeFile(file.id, content);
+                                        else await fs.createFile(redirect, 'file', cwdId, content);
+                                    }
+                                } else {
+                                    print(text);
+                                }
+                                break;
+                            }
+                            case 'cp': {
+                                if (args.length < 2) { print('cp: missing operands'); break; }
+                                const src = fs.files.find(f => f.parentId === cwdId && f.name === args[0]);
+                                const dest = args[1];
+                                if (src) {
+                                    const destFile = fs.files.find(f => f.parentId === cwdId && f.name === dest);
+                                    if (destFile && destFile.type === 'folder') {
+                                        await fs.copyFile(src.id, destFile.id);
+                                    } else {
+                                        const copy = await fs.copyFile(src.id, cwdId);
+                                        if (copy) await fs.renameFile(copy.id, dest);
+                                    }
+                                } else print('cp: source not found');
+                                break;
+                            }
+                            case 'mv': {
+                                if (args.length < 2) { print('mv: missing operands'); break; }
+                                const src = fs.files.find(f => f.parentId === cwdId && f.name === args[0]);
+                                if (!src) { print('mv: source not found'); break; }
+                                const dest = fs.files.find(f => f.parentId === cwdId && f.name === args[1] && f.type === 'folder');
+                                if (dest) {
+                                    await fs.moveFile(src.id, dest.id);
+                                } else {
+                                    await fs.renameFile(src.id, args[1]);
+                                }
+                                break;
+                            }
+                            case 'rm': {
+                                if (args.length === 0) { print('rm: missing operand'); break; }
+                                const target = fs.files.find(f => f.parentId === cwdId && f.name === args[0]);
+                                if (target) {
+                                    await fs.deleteFile(target.id);
+                                } else print('rm: file not found');
+                                break;
+                            }
+                            case 'tree': {
+                                const printTree = (id, indent = '') => {
+                                    const children = fs.getChildren(id);
+                                    children.forEach((child, idx) => {
+                                        const isLast = idx === children.length - 1;
+                                        print(indent + (isLast ? '└── ' : '├── ') + child.name + (child.type === 'folder' ? '/' : ''));
+                                        if (child.type === 'folder') {
+                                            printTree(child.id, indent + (isLast ? '    ' : '│   '));
+                                        }
+                                    });
+                                };
+                                print('Home/');
+                                printTree(cwdId, '');
+                                break;
+                            }
+                            case 'find': {
+                                if (args.length === 0) { print('find: missing name'); break; }
+                                const query = args[0];
+                                const results = fs.files.filter(f => f.name.includes(query));
+                                results.forEach(f => print(f.name));
+                                break;
+                            }
+                            case 'grep': {
+                                if (args.length < 2) { print('grep: usage grep <pattern> <file>'); break; }
+                                const pattern = args[0];
+                                const filename = args[1];
+                                const file = fs.files.find(f => f.parentId === cwdId && f.name === filename);
+                                if (file && file.content) {
+                                    const lines = file.content.split('\n');
+                                    lines.forEach((line, i) => {
+                                        if (line.includes(pattern)) print(`${i+1}: ${line}`);
+                                    });
+                                } else print('grep: file not found or empty');
+                                break;
+                            }
+                            case 'whoami':
+                                print('nova-user');
+                                break;
+                            case 'date':
+                                print(new Date().toString());
+                                break;
+                            case 'history':
+                                history.forEach((h, i) => print(`${i+1}: ${h}`));
+                                break;
+                            case 'apps': {
+                                Object.values(appRegistry).forEach(app => print(app.name + ' v' + app.version));
+                                break;
+                            }
+                            case 'open': {
+                                if (args.length === 0) { print('open: missing app'); break; }
+                                const app = Object.values(appRegistry).find(a => a.name.toLowerCase() === args[0].toLowerCase());
+                                if (app) windowManager.createWindow(app.id);
+                                else print('open: app not found: ' + args[0]);
+                                break;
+                            }
+                            case 'close': {
+                                if (args.length === 0) { print('close: missing app'); break; }
+                                const win = windowManager.windows.find(w => w.title.toLowerCase().includes(args[0].toLowerCase()));
+                                if (win) windowManager.closeWindow(win.id);
+                                else print('close: no such window');
+                                break;
+                            }
+                            case 'ps': {
+                                windowManager.windows.forEach((w, i) => {
+                                    print(`${i+1}\t${w.title}\t${w.workspaceId}\t${w.minimized ? 'minimized' : 'running'}`);
+                                });
+                                break;
+                            }
+                            case 'kill': {
+                                if (args.length === 0) { print('kill: missing PID'); break; }
+                                const idx = parseInt(args[0]) - 1;
+                                if (idx >= 0 && idx < windowManager.windows.length) {
+                                    windowManager.closeWindow(windowManager.windows[idx].id);
+                                } else print('kill: invalid PID');
+                                break;
+                            }
+                            case 'theme': {
+                                if (args.length === 0) {
+                                    print('Current theme: ' + settingsManager.get('theme'));
+                                } else {
+                                    const themes = ['dark','light','midnight','glass','solar','mono'];
+                                    if (themes.includes(args[0])) {
+                                        settingsManager.set('theme', args[0]);
+                                        themeEngine.applyTheme(args[0]);
+                                        print('Theme changed to ' + args[0]);
+                                    } else print('Invalid theme');
+                                }
+                                break;
+                            }
+                            case 'settings': {
+                                if (args.length === 0) {
+                                    print('Settings key values:');
+                                    Object.entries(settingsManager.settings).forEach(([k,v]) => print(`${k}: ${JSON.stringify(v)}`));
+                                } else {
+                                    const key = args[0];
+                                    const val = args.slice(1).join(' ');
+                                    try {
+                                        const parsed = JSON.parse(val);
+                                        settingsManager.set(key, parsed);
+                                    } catch(e) {
+                                        settingsManager.set(key, val);
+                                    }
+                                    print('Setting updated');
+                                }
+                                break;
+                            }
+                            default:
+                                print('command not found: ' + cmd + ' (type help)');
+                        }
+                        updatePrompt();
+                        input.value = '';
+                        input.focus();
+                    }
+                    input.addEventListener('keydown', async (e) => {
+                        if (e.key === 'Enter') {
+                            const cmd = input.value.trim();
+                            if (cmd) {
+                                history.push(cmd);
+                                historyIndex = history.length;
+                                await executeCommand(cmd);
+                            }
+                        } else if (e.key === 'ArrowUp') {
+                            e.preventDefault();
+                            if (historyIndex > 0) {
+                                historyIndex--;
+                                input.value = history[historyIndex];
+                            }
+                        } else if (e.key === 'ArrowDown') {
+                            e.preventDefault();
+                            if (historyIndex < history.length - 1) {
+                                historyIndex++;
+                                input.value = history[historyIndex];
+                            } else {
+                                historyIndex = history.length;
+                                input.value = '';
+                            }
+                        } else if (e.key === 'l' && e.ctrlKey) {
+                            e.preventDefault();
+                            output.innerHTML = '';
+                        }
+                    });
+                    updatePrompt();
+                    input.focus();
+                    print('Welcome to NOVA Terminal');
+                    print('Type "help" for commands.');
+                }
+            });
+
+            // Calculator App
+            registerApp({
+                id: 'nova.calculator',
+                name: 'Calculator',
+                icon: 'lucide-calculator',
+                version: '1.0.0',
+                category: 'Utilities',
+                permissions: [],
+                defaultWidth: 320,
+                defaultHeight: 420,
+                singleton: true,
+                launch(container, win) {
+                    container.innerHTML = `
+                        <div style="padding:12px; display:flex; flex-direction:column; height:100%;">
+                            <input id="calc-display" readonly style="font-size:24px; text-align:right; margin-bottom:8px; padding:8px;">
+                            <div style="flex:1; display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
+                                ${['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+','C','(',')','%'].map(btn => `<button class="btn calc-btn" data-value="${btn}">${btn}</button>`).join('')}
+                            </div>
+                        </div>
+                    `;
+                    const display = container.querySelector('#calc-display');
+                    let expression = '';
+                    function updateDisplay() { display.value = expression || '0'; }
+                    container.querySelectorAll('.calc-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const val = btn.dataset.value;
+                            if (val === 'C') { expression = ''; }
+                            else if (val === '=') {
+                                try {
+                                    expression = eval(expression).toString();
+                                } catch(e) { expression = 'Error'; }
+                            } else {
+                                expression += val;
+                            }
+                            updateDisplay();
+                        });
+                    });
+                    // Keyboard
+                    win.element.addEventListener('keydown', (e) => {
+                        const key = e.key;
+                        if (/[0-9+\-*/.%()]/.test(key)) expression += key;
+                        else if (key === 'Enter') { try { expression = eval(expression).toString(); } catch(e) {} }
+                        else if (key === 'Backspace') expression = expression.slice(0, -1);
+                        else if (key === 'Escape') expression = '';
+                        updateDisplay();
+                    });
+                    updateDisplay();
+                }
+            });
+
+            // Settings App
+            registerApp({
+                id: 'nova.settings',
+                name: 'Settings',
+                icon: 'lucide-settings',
+                version: '1.0.0',
+                category: 'System',
+                permissions: ['settings'],
+                singleton: true,
+                defaultWidth: 600,
+                defaultHeight: 450,
+                launch(container, win) {
+                    container.innerHTML = `
+                        <div style="display:flex; height:100%;">
+                            <div class="settings-sidebar">
+                                ${['Appearance','Desktop','Windows','Accessibility','Storage','About'].map(cat => `<div class="file-item" data-cat="${cat}">${cat}</div>`).join('')}
+                            </div>
+                            <div class="settings-main" id="settings-main"></div>
+                        </div>
+                    `;
+                    const main = container.querySelector('#settings-main');
+                    function showCategory(cat) {
+                        main.innerHTML = '';
+                        if (cat === 'Appearance') {
+                            main.innerHTML = `
+                                <h3>Appearance</h3>
+                                <div class="setting-item">
+                                    <div class="setting-label">Theme</div>
+                                    <div style="display:flex; gap:8px;">
+                                        ${['dark','light','midnight','glass','solar','mono'].map(theme => `
+                                            <div class="theme-preview ${settingsManager.get('theme')===theme?'active':''}" data-theme="${theme}" style="background:${theme==='dark'?'#0a0a0f':theme==='light'?'#f5f5f7':theme==='midnight'?'#050510':theme==='glass'?'#0a0a12':theme==='solar'?'#1a1208':'#111111'};"></div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-label">Accent Color</div>
+                                    <input type="color" id="accent-color" value="${settingsManager.get('accent')}" style="width:50px; height:30px; border:none; background:transparent;">
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-label">Font Size</div>
+                                    <select id="font-size-select">
+                                        ${['small','medium','large'].map(size => `<option value="${size}" ${settingsManager.get('fontSize')===size?'selected':''}>${size}</option>`).join('')}
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label><input type="checkbox" id="reduced-motion" ${settingsManager.get('reducedMotion')?'checked':''}> Reduced Motion</label>
+                                </div>
+                            `;
+                            main.querySelectorAll('.theme-preview').forEach(el => {
+                                el.addEventListener('click', () => {
+                                    const theme = el.dataset.theme;
+                                    settingsManager.set('theme', theme);
+                                    themeEngine.applyTheme(theme);
+                                    main.querySelectorAll('.theme-preview').forEach(p => p.classList.remove('active'));
+                                    el.classList.add('active');
+                                });
+                            });
+                            main.querySelector('#accent-color').addEventListener('change', (e) => {
+                                settingsManager.set('accent', e.target.value);
+                                themeEngine.updateAccent(e.target.value);
+                            });
+                            main.querySelector('#font-size-select').addEventListener('change', (e) => {
+                                settingsManager.set('fontSize', e.target.value);
+                                themeEngine.applyTheme(settingsManager.get('theme'));
+                            });
+                            main.querySelector('#reduced-motion').addEventListener('change', (e) => {
+                                settingsManager.set('reducedMotion', e.target.checked);
+                                themeEngine.applyTheme(settingsManager.get('theme'));
+                            });
+                        } else if (cat === 'Desktop') {
+                            main.innerHTML = `
+                                <h3>Desktop</h3>
+                                <div class="setting-item">
+                                    <div class="setting-label">Wallpaper</div>
+                                    <select id="wallpaper-select">
+                                        <option value="default">Default Gradient</option>
+                                        <option value="linear-gradient(135deg, #0a0a0f, #1a1a2e)">Dark Blue</option>
+                                        <option value="linear-gradient(135deg, #1a1208, #2e2212)">Solar</option>
+                                        <option value="linear-gradient(135deg, #111111, #222222)">Mono</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label><input type="checkbox" id="desktop-icons" ${settingsManager.get('desktopIcons')?'checked':''}> Show Desktop Icons</label>
+                                </div>
+                            `;
+                            main.querySelector('#wallpaper-select').addEventListener('change', (e) => {
+                                settingsManager.set('wallpaper', e.target.value);
+                                themeEngine.setWallpaper(e.target.value);
+                            });
+                            main.querySelector('#desktop-icons').addEventListener('change', (e) => {
+                                settingsManager.set('desktopIcons', e.target.checked);
+                                updateDesktopIcons();
+                            });
+                        } else if (cat === 'Windows') {
+                            main.innerHTML = `
+                                <h3>Windows</h3>
+                                <div class="setting-item">
+                                    <label><input type="checkbox" id="window-snap" ${settingsManager.get('windowSnap')?'checked':''}> Enable Window Snapping</label>
+                                </div>
+                            `;
+                            main.querySelector('#window-snap').addEventListener('change', (e) => {
+                                settingsManager.set('windowSnap', e.target.checked);
+                            });
+                        } else if (cat === 'Accessibility') {
+                            main.innerHTML = `
+                                <h3>Accessibility</h3>
+                                <div class="setting-item">
+                                    <label><input type="checkbox" id="a11y-contrast" ${settingsManager.get('highContrast')?'checked':''}> High Contrast</label>
+                                </div>
+                                <div class="setting-item">
+                                    <label><input type="checkbox" id="a11y-reduced" ${settingsManager.get('reducedMotion')?'checked':''}> Reduced Motion</label>
+                                </div>
+                            `;
+                            main.querySelector('#a11y-contrast').addEventListener('change', (e) => {
+                                settingsManager.set('highContrast', e.target.checked);
+                            });
+                            main.querySelector('#a11y-reduced').addEventListener('change', (e) => {
+                                settingsManager.set('reducedMotion', e.target.checked);
+                                themeEngine.applyTheme(settingsManager.get('theme'));
+                            });
+                        } else if (cat === 'Storage') {
+                            main.innerHTML = `
+                                <h3>Storage</h3>
+                                <p>Files: ${fs.files.length} items</p>
+                                <p>Browser-managed storage</p>
+                                <button class="btn" id="clear-cache">Clear Cache</button>
+                                <button class="btn" id="factory-reset">Factory Reset</button>
+                            `;
+                            main.querySelector('#clear-cache').addEventListener('click', () => {
+                                if (confirm('Clear cached data?')) {
+                                    localStorage.removeItem('nova-window-states');
+                                    notify('Cache cleared', 'Window states reset');
+                                }
+                            });
+                            main.querySelector('#factory-reset').addEventListener('click', () => {
+                                if (confirm('This will reset ALL NOVA data. Continue?')) {
+                                    localStorage.clear();
+                                    indexedDB.deleteDatabase('nova-filesystem');
+                                    location.reload();
+                                }
+                            });
+                        } else if (cat === 'About') {
+                            main.innerHTML = `
+                                <h3>About NOVA OS</h3>
+                                <p>NOVA OS v1.0</p>
+                                <p>A browser-native operating environment</p>
+                                <p>Built with HTML, CSS, Vanilla JS</p>
+                                <p>Third-party: Lucide icons, Google Fonts</p>
+                            `;
+                        }
+                    }
+                    // Sidebar click
+                    container.querySelectorAll('.settings-sidebar .file-item').forEach(el => {
+                        el.addEventListener('click', () => {
+                            showCategory(el.dataset.cat);
+                        });
+                    });
+                    showCategory('Appearance');
+                }
+            });
+
+            // About App
+            registerApp({
+                id: 'nova.about',
+                name: 'About',
+                icon: 'lucide-info',
+                version: '1.0.0',
+                category: 'System',
+                permissions: [],
+                singleton: true,
+                defaultWidth: 400,
+                defaultHeight: 300,
+                launch(container, win) {
+                    container.innerHTML = `
+                        <div style="padding:20px; text-align:center;">
+                            <h2 style="font-size:2rem;">NOVA OS</h2>
+                            <p style="color:var(--nova-muted);">A NEW KIND OF COMPUTING</p>
+                            <p>Version 1.0</p>
+                            <p>Built with HTML, CSS, JavaScript</p>
+                            <p>No frameworks, just vanilla</p>
+                        </div>
+                    `;
+                }
+            });
+
+            // System Inspector
+            registerApp({
+                id: 'nova.inspector',
+                name: 'Inspector',
+                icon: 'lucide-activity',
+                version: '1.0.0',
+                category: 'Developer',
+                permissions: [],
+                singleton: true,
+                defaultWidth: 500,
+                defaultHeight: 400,
+                launch(container, win) {
+                    container.innerHTML = `
+                        <div style="padding:12px;">
+                            <h3>System Inspector</h3>
+                            <p>DOM nodes: ${document.getElementsByTagName('*').length}</p>
+                            <p>Open windows: ${windowManager.windows.length}</p>
+                            <p>Files: ${fs.files.length}</p>
+                            <p>IndexedDB: Available</p>
+                            <p>WebGL: ${window.WebGLRenderingContext ? 'Available' : 'Unavailable'}</p>
+                            <p>Web Audio: ${window.AudioContext || window.webkitAudioContext ? 'Available' : 'Unavailable'}</p>
+                            <p>Service Worker: ${'serviceWorker' in navigator ? 'Available' : 'Unavailable'}</p>
+                        </div>
+                    `;
+                }
+            });
+
+            // Task Manager
+            registerApp({
+                id: 'nova.tasksmanager',
+                name: 'Task Manager',
+                icon: 'lucide-server',
+                version: '1.0.0',
+                category: 'System',
+                permissions: ['apps'],
+                singleton: true,
+                defaultWidth: 500,
+                defaultHeight: 350,
+                launch(container, win) {
+                    function render() {
+                        container.innerHTML = `
+                            <div style="padding:12px;">
+                                <h3>Running Applications</h3>
+                                <table style="width:100%; border-collapse:collapse;">
+                                    <tr><th>App</th><th>Workspace</th><th>Status</th><th>Action</th></tr>
+                                    ${windowManager.windows.map(w => `
+                                        <tr>
+                                            <td>${w.title}</td>
+                                            <td>${w.workspaceId}</td>
+                                            <td>${w.minimized ? 'Minimized' : 'Running'}</td>
+                                            <td><button class="btn" data-close="${w.id}">Close</button></td>
+                                        </tr>
+                                    `).join('')}
+                                </table>
+                            </div>
+                        `;
+                        container.querySelectorAll('[data-close]').forEach(btn => {
+                            btn.addEventListener('click', () => {
+                                windowManager.closeWindow(btn.dataset.close);
+                                render();
+                            });
+                        });
+                    }
+                    render();
+                }
+            });
+
+            // Calendar App (simplified)
+            registerApp({
+                id: 'nova.calendar',
+                name: 'Calendar',
+                icon: 'lucide-calendar',
+                version: '1.0.0',
+                category: 'Productivity',
+                permissions: [],
+                defaultWidth: 600,
+                defaultHeight: 400,
+                launch(container, win) {
+                    const now = new Date();
+                    container.innerHTML = `
+                        <div style="padding:12px;">
+                            <h3>${now.toLocaleDateString([], {month:'long', year:'numeric'})}</h3>
+                            <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-top:8px;">
+                                ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div style="font-weight:600; text-align:center;">${d}</div>`).join('')}
+                                ${Array.from({length: 35}, (_, i) => i+1).map(day => {
+                                    const date = new Date(now.getFullYear(), now.getMonth(), day);
+                                    if (date.getMonth() !== now.getMonth()) return '<div></div>';
+                                    return `<div style="text-align:center; padding:8px; border-radius:4px; cursor:pointer; ${date.getDate()===now.getDate()?'background:var(--nova-accent); color:white;':''}">${day}</div>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            // Tasks App
+            registerApp({
+                id: 'nova.tasks',
+                name: 'Tasks',
+                icon: 'lucide-list',
+                version: '1.0.0',
+                category: 'Productivity',
+                permissions: [],
+                defaultWidth: 500,
+                defaultHeight: 400,
+                launch(container, win) {
+                    container.innerHTML = `
+                        <div style="padding:12px; display:flex; flex-direction:column; height:100%;">
+                            <div style="display:flex; gap:8px;">
+                                <input id="task-input" placeholder="Add task..." style="flex:1;">
+                                <button class="btn primary" id="task-add">Add</button>
+                            </div>
+                            <ul id="task-list" style="list-style:none; margin-top:12px; overflow-y:auto;"></ul>
+                        </div>
+                    `;
+                    const input = container.querySelector('#task-input');
+                    const list = container.querySelector('#task-list');
+                    let tasks = JSON.parse(localStorage.getItem('nova-tasks') || '[]');
+                    function saveTasks() { localStorage.setItem('nova-tasks', JSON.stringify(tasks)); }
+                    function renderTasks() {
+                        list.innerHTML = '';
+                        tasks.forEach((task, idx) => {
+                            const li = document.createElement('li');
+                            li.style.cssText = 'display:flex; align-items:center; gap:8px; padding:4px 0;';
+                            li.innerHTML = `
+                                <input type="checkbox" ${task.done?'checked':''} data-idx="${idx}">
+                                <span style="flex:1; ${task.done?'text-decoration:line-through; color:var(--nova-muted);':''}">${task.text}</span>
+                                <button class="btn" data-del="${idx}"><i class="lucide lucide-x"></i></button>
+                            `;
+                            li.querySelector('input[type=checkbox]').addEventListener('change', (e) => {
+                                tasks[idx].done = e.target.checked;
+                                saveTasks();
+                                renderTasks();
+                            });
+                            li.querySelector('button').addEventListener('click', () => {
+                                tasks.splice(idx, 1);
+                                saveTasks();
+                                renderTasks();
+                            });
+                            list.appendChild(li);
+                        });
+                    }
+                    container.querySelector('#task-add').addEventListener('click', () => {
+                        if (input.value.trim()) {
+                            tasks.push({ text: input.value.trim(), done: false });
+                            saveTasks();
+                            input.value = '';
+                            renderTasks();
+                        }
+                    });
+                    input.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') container.querySelector('#task-add').click();
+                    });
+                    renderTasks();
+                }
+            });
+
+            // Clock App
+            registerApp({
+                id: 'nova.clock',
+                name: 'Clock',
+                icon: 'lucide-clock',
+                version: '1.0.0',
+                category: 'Utilities',
+                permissions: [],
+                defaultWidth: 300,
+                defaultHeight: 200,
+                singleton: true,
+                launch(container, win) {
+                    container.innerHTML = `<div style="text-align:center; padding:20px; font-size:3rem;" id="clock-display"></div>`;
+                    function tick() {
+                        const now = new Date();
+                        container.querySelector('#clock-display').textContent = now.toLocaleTimeString();
+                    }
+                    tick();
+                    setInterval(tick, 1000);
+                }
+            });
+
+            // Paint App (simplified)
+            registerApp({
+                id: 'nova.paint',
+                name: 'Paint',
+                icon: 'lucide-brush',
+                version: '1.0.0',
+                category: 'Creative',
+                permissions: [],
+                defaultWidth: 600,
+                defaultHeight: 400,
+                launch(container, win) {
+                    container.innerHTML = `
+                        <div style="padding:8px;">
+                            <canvas id="paint-canvas" width="560" height="300" style="border:1px solid var(--nova-border); background:white;"></canvas>
+                            <div style="margin-top:8px; display:flex; gap:8px;">
+                                <input type="color" id="paint-color" value="#000000">
+                                <input type="range" id="paint-size" min="1" max="20" value="3">
+                                <button class="btn" id="paint-undo">Undo</button>
+                                <button class="btn" id="paint-clear">Clear</button>
+                            </div>
+                        </div>
+                    `;
+                    const canvas = container.querySelector('#paint-canvas');
+                    const ctx = canvas.getContext('2d');
+                    let drawing = false;
+                    let undoStack = [];
+                    function saveState() {
+                        undoStack.push(canvas.toDataURL());
+                        if (undoStack.length > 20) undoStack.shift();
+                    }
+                    function restoreState() {
+                        if (undoStack.length > 0) {
+                            const img = new Image();
+                            img.onload = () => ctx.drawImage(img, 0, 0);
+                            img.src = undoStack.pop();
+                        }
+                    }
+                    canvas.addEventListener('mousedown', (e) => {
+                        drawing = true;
+                        saveState();
+                        ctx.beginPath();
+                        ctx.moveTo(e.offsetX, e.offsetY);
+                    });
+                    canvas.addEventListener('mousemove', (e) => {
+                        if (!drawing) return;
+                        ctx.lineTo(e.offsetX, e.offsetY);
+                        ctx.strokeStyle = container.querySelector('#paint-color').value;
+                        ctx.lineWidth = container.querySelector('#paint-size').value;
+                        ctx.lineCap = 'round';
+                        ctx.stroke();
+                    });
+                    canvas.addEventListener('mouseup', () => drawing = false);
+                    canvas.addEventListener('mouseleave', () => drawing = false);
+                    container.querySelector('#paint-undo').addEventListener('click', restoreState);
+                    container.querySelector('#paint-clear').addEventListener('click', () => {
+                        saveState();
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    });
+                }
+            });
+
+            // Media Player (simplified audio player)
+            registerApp({
+                id: 'nova.media',
+                name: 'Media',
+                icon: 'lucide-music',
+                version: '1.0.0',
+                category: 'Creative',
+                permissions: ['filesystem'],
+                defaultWidth: 400,
+                defaultHeight: 200,
+                launch(container, win) {
+                    container.innerHTML = `
+                        <div style="padding:20px; text-align:center;">
+                            <audio controls style="width:100%;" id="media-audio"></audio>
+                            <p style="margin-top:8px; color:var(--nova-muted);">Select an audio file from Files</p>
+                        </div>
+                    `;
+                    const audio = container.querySelector('#media-audio');
+                    if (win.fileId) {
+                        const file = fs.getFileById(win.fileId);
+                        if (file && file.content) {
+                            // Assume base64 or URL for demo; we'll just show info
+                        }
+                    }
+                }
+            });
+
+            // Image Viewer (simplified)
+            registerApp({
+                id: 'nova.imageviewer',
+                name: 'Image Viewer',
+                icon: 'lucide-image',
+                version: '1.0.0',
+                category: 'Creative',
+                permissions: ['filesystem'],
+                defaultWidth: 600,
+                defaultHeight: 450,
+                launch(container, win) {
+                    container.innerHTML = `<div style="display:flex; align-items:center; justify-content:center; height:100%;"><img src="" style="max-width:100%; max-height:100%;" id="image-display"></div>`;
+                    const img = container.querySelector('#image-display');
+                    if (win.fileId) {
+                        const file = fs.getFileById(win.fileId);
+                        if (file && file.content) {
+                            img.src = file.content; // assume base64
+                        } else {
+                            img.alt = 'No image data';
+                        }
+                    }
+                }
+            });
+
+            // ==================== DESKTOP ICONS ====================
+            function updateDesktopIcons() {
+                const container = document.getElementById('desktop-icons');
+                container.innerHTML = '';
+                if (!settingsManager.get('desktopIcons')) return;
+                // Add shortcuts to key folders
+                const root = fs.getFileById('root');
+                const folders = ['Desktop','Documents','Downloads','Pictures','Projects','Trash'];
+                folders.forEach(name => {
+                    const folder = fs.files.find(f => f.parentId === root.id && f.name === name);
+                    if (folder) {
+                        const icon = document.createElement('div');
+                        icon.className = 'desktop-icon';
+                        icon.innerHTML = `<span class="icon"><i class="lucide lucide-folder"></i></span><span class="label">${name}</span>`;
+                        icon.addEventListener('click', () => {
+                            const win = windowManager.createWindow('nova.files');
+                            setTimeout(() => window.__filesNavTo && window.__filesNavTo(folder.id), 100);
+                        });
+                        icon.addEventListener('contextmenu', (e) => {
+                            e.preventDefault();
+                            showDesktopContext(e, folder);
+                        });
+                        container.appendChild(icon);
+                    }
+                });
+            }
+
+            function showDesktopContext(e, file) {
+                const menu = document.createElement('div');
+                menu.style.cssText = `position:fixed; z-index:5000; background:var(--nova-surface); border:1px solid var(--nova-border); border-radius:8px; padding:4px; box-shadow:var(--nova-shadow);`;
+                const items = [
+                    { label: 'Open', action: () => { const win = windowManager.createWindow('nova.files'); setTimeout(() => window.__filesNavTo && window.__filesNavTo(file.id), 100); } },
+                    { label: 'Delete Shortcut', action: () => { notify('Shortcut removed', 'This is just a visual shortcut.'); } },
+                    { label: 'Properties', action: () => { notify('Properties', `Name: ${file.name}\nType: ${file.type}`); } }
+                ];
+                items.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.className = 'btn';
+                    btn.textContent = item.label;
+                    btn.style.display = 'block';
+                    btn.style.width = '100%';
+                    btn.style.textAlign = 'left';
+                    btn.style.border = 'none';
+                    btn.style.background = 'transparent';
+                    btn.style.padding = '4px 8px';
+                    btn.addEventListener('click', () => { item.action(); menu.remove(); });
+                    menu.appendChild(btn);
+                });
+                document.body.appendChild(menu);
+                menu.style.left = e.clientX + 'px';
+                menu.style.top = e.clientY + 'px';
+                document.addEventListener('click', () => menu.remove(), {once:true});
+            }
+
+            // ==================== GLOBAL EVENTS ====================
+            function initGlobalEvents() {
+                // Launcher shortcut
+                document.addEventListener('keydown', (e) => {
+                    if (e.ctrlKey && e.key === ' ') {
+                        e.preventDefault();
+                        toggleLauncher(true);
+                    } else if (e.key === 'Escape') {
+                        toggleLauncher(false);
+                        toggleCommandPalette(false);
+                        document.getElementById('notification-center').classList.remove('open');
+                    } else if (e.altKey && e.key === 'Tab') {
+                        e.preventDefault();
+                        // Task switcher
+                        const wins = windowManager.windows.filter(w => !w.minimized);
+                        if (wins.length > 0) {
+                            const idx = wins.indexOf(windowManager.windows.find(w => w.id === windowManager.activeWindowId));
+                            const next = wins[(idx + 1) % wins.length];
+                            windowManager.focusWindow(next.id);
+                        }
+                    } else if (e.ctrlKey && e.shiftKey && e.key === 'P') {
+                        e.preventDefault();
+                        toggleCommandPalette(true);
+                    }
+                });
+                // System tray clock
+                function updateClock() {
+                    const now = new Date();
+                    const el = document.getElementById('tray-clock');
+                    if (el) {
+                        const opts = {hour:'2-digit', minute:'2-digit'};
+                        if (settingsManager.get('showSeconds')) opts.second = '2-digit';
+                        el.textContent = now.toLocaleTimeString([], opts);
+                    }
+                }
+                updateClock();
+                setInterval(updateClock, 1000);
+                // Notifications tray
+                document.getElementById('tray-notifications').addEventListener('click', () => {
+                    document.getElementById('notification-center').classList.toggle('open');
+                });
+                // Tray workspace click cycle
+                document.getElementById('tray-workspace').addEventListener('click', () => {
+                    const ws = settingsManager.get('workspaces');
+                    const current = workspaceManager.currentWorkspace;
+                    const idx = ws.findIndex(w => w.id === current);
+                    const next = ws[(idx + 1) % ws.length];
+                    workspaceManager.switchWorkspace(next.id);
+                });
+                // Unlock
+                document.getElementById('unlock-btn').addEventListener('click', unlockScreen);
+                // Launcher search input
+                document.getElementById('launcher-search').addEventListener('input', debounce((e) => {
+                    updateLauncherResults(e.target.value);
+                }, 150));
+                document.getElementById('launcher-search').addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        const selected = document.querySelector('.launcher-item.selected');
+                        if (selected) selected.click();
+                    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        const items = $$('.launcher-item');
+                        let idx = Array.from(items).findIndex(el => el.classList.contains('selected'));
+                        if (idx === -1) idx = 0;
+                        else {
+                            items[idx].classList.remove('selected');
+                            if (e.key === 'ArrowDown') idx = (idx + 1) % items.length;
+                            else idx = (idx - 1 + items.length) % items.length;
+                        }
+                        items[idx].classList.add('selected');
+                        items[idx].scrollIntoView({block:'nearest'});
+                    }
+                });
+                // Command palette input
+                document.getElementById('command-input').addEventListener('input', debounce((e) => {
+                    updateCommandResults(e.target.value);
+                }, 150));
+                document.getElementById('command-input').addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        const selected = document.querySelector('#command-results .launcher-item.selected');
+                        if (selected) selected.click();
+                    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        const items = $$('#command-results .launcher-item');
+                        let idx = Array.from(items).findIndex(el => el.classList.contains('selected'));
+                        if (idx === -1) idx = 0;
+                        else {
+                            items[idx].classList.remove('selected');
+                            if (e.key === 'ArrowDown') idx = (idx + 1) % items.length;
+                            else idx = (idx - 1 + items.length) % items.length;
+                        }
+                        items[idx].classList.add('selected');
+                        items[idx].scrollIntoView({block:'nearest'});
+                    }
+                });
+                // Close overlays on click outside
+                document.getElementById('launcher-overlay').addEventListener('click', (e) => {
+                    if (e.target === e.currentTarget) toggleLauncher(false);
+                });
+                document.getElementById('command-overlay').addEventListener('click', (e) => {
+                    if (e.target === e.currentTarget) toggleCommandPalette(false);
+                });
+            }
+
+            // ==================== STARTUP ====================
+            async function boot() {
+                try {
+                    await fs.ready;
+                    // Apply theme
+                    themeEngine.applyTheme(settingsManager.get('theme'));
+                    // Init workspace
+                    workspaceManager.init();
+                    // Init dock
+                    initDock();
+                    // Update desktop icons
+                    updateDesktopIcons();
+                    // Init global events
+                    initGlobalEvents();
+                    // Show desktop
+                    document.getElementById('boot-screen').style.opacity = '0';
+                    setTimeout(() => document.getElementById('boot-screen').style.display = 'none', 600);
+                    // Restore previous windows if any
+                    const savedStates = windowManager.windowStates;
+                    // For simplicity, we don't auto-restore windows, but could.
+                    // We'll just show a welcome notification
+                    notify('Welcome to NOVA OS', 'Your browser-native operating environment is ready.');
+                    // Open Files app as initial demonstration? Optional.
+                    // windowManager.createWindow('nova.files');
+                } catch(e) {
+                    console.error('Boot error:', e);
+                    document.getElementById('boot-screen').innerHTML = '<div style="color:red;">Failed to boot NOVA OS</div>';
+                }
+            }
+
+            boot();
+        })();
+    </script>
+</body>
+</html>
